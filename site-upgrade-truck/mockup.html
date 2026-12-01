@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  /* 1 Arma pixelGrid unit = 6 CSS px. Dialog = 160 x 100 grid, titlebar and tab strip 10 grid above it. */
+  :root { --g: 6px; --green: rgba(33,138,54,0.85); --bg: rgba(51,51,51,0.82); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { width: 1040px; height: 760px; overflow: hidden; font-family: "Roboto Condensed", "Arial Narrow", Arial, sans-serif; color: #fff;
+         background: radial-gradient(ellipse at 30% 20%, #6d7a5a 0%, #4a5240 35%, #2b3027 70%, #1d201a 100%); position: relative; }
+  /* faint game-world backdrop */
+  body::before { content: ""; position: absolute; inset: 0;
+         background: linear-gradient(180deg, rgba(150,175,200,0.35) 0%, rgba(150,175,200,0) 32%),
+                     repeating-linear-gradient(100deg, rgba(0,0,0,0.05) 0 14px, rgba(255,255,255,0.03) 14px 30px); }
+  .dlg { position: absolute; left: 40px; top: 135px; width: calc(160 * var(--g)); height: calc(100 * var(--g)); }
+  .abs { position: absolute; }
+  .r { position: absolute; left: calc(var(--x) * var(--g)); top: calc(var(--y) * var(--g)); width: calc(var(--w) * var(--g)); height: calc(var(--h) * var(--g)); }
+  .bgpanel { background: var(--bg); }
+  .title { background: var(--green); font-size: 21px; padding-left: 8px; line-height: 30px; letter-spacing: .5px; }
+  .tab { background: #000; font-size: 18px; text-align: center; line-height: 30px; }
+  .tab.on { background: var(--green); }
+  .btn { background: #000; font-size: 17px; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.05; padding: 0 6px; }
+  .btn.left { justify-content: flex-start; padding-left: 8px; }
+  .btn.dis { color: rgba(255,255,255,0.35); background: rgba(0,0,0,0.6); }
+  .g { color: #66ff66; } .y { color: #ffd933; } .gd { color: rgba(102,255,102,0.3); }
+  .closex, .back { background: #000; font-size: 20px; text-align: center; line-height: 30px; }
+  .label { background: #000; font-size: 20px; padding-left: 6px; line-height: 30px; white-space: nowrap; overflow: hidden; }
+  .info { font-size: 16.5px; line-height: 1.25; padding: 2px 4px; overflow: hidden; }
+  .info p { margin: 0 0 13px; }
+  .small { font-size: 13.5px; line-height: 1.25; }
+  .grey { color: #9a9a9a; } .act { color: #7fd27f; } .warn { color: #e0c060; }
+  .edit { background: rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.5); font-size: 16px; padding: 4px 6px; color: #ddd; }
+  .list { background: rgba(0,0,0,0.6); font-size: 15px; overflow: hidden; }
+  .list div { padding: 2px 6px; height: 24px; line-height: 20px; }
+  .list .sel { background: var(--green); }
+  /* map */
+  .map { overflow: hidden; background: #c9c4b0; }
+  .map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .site { position: absolute; width: 22px; height: 22px; transform: translate(-50%,-50%); }
+  .site img { width: 100%; height: 100%; }
+  .site.reb img { filter: brightness(0) saturate(100%) invert(48%) sepia(80%) saturate(500%) hue-rotate(80deg); }
+  .site.occ img { filter: brightness(0) saturate(100%) invert(30%) sepia(90%) saturate(1800%) hue-rotate(200deg); }
+  .site span { position: absolute; left: 24px; top: 2px; font-size: 12px; color: #111; white-space: nowrap; font-weight: bold; }
+  .selring { position: absolute; width: 44px; height: 44px; border: 3px solid #f2d31b; border-radius: 50%; transform: translate(-50%,-50%); box-shadow: 0 0 0 2px rgba(0,0,0,.4); }
+  .truck { position: absolute; transform: translate(-50%,-50%); font-size: 12px; color: #0b3d10; font-weight: bold; white-space: nowrap; }
+  .truck i { display: inline-block; width: 18px; height: 14px; border: 2px solid #1f8a2e; background: rgba(31,138,46,.25); vertical-align: middle; margin-right: 3px; position: relative; }
+  .truck i::after { content: ""; position: absolute; left: 3px; right: 3px; top: 5px; border-top: 2px solid #1f8a2e; }
+  /* annotations (not part of the game UI) */
+  .note { position: absolute; background: #ffeb3b; color: #111; font: bold 15px Arial, sans-serif; padding: 4px 8px; border-radius: 3px; box-shadow: 0 2px 6px rgba(0,0,0,.5); white-space: nowrap; z-index: 5; }
+  .hl { position: absolute; border: 3px dashed #ffeb3b; z-index: 4; pointer-events: none; }
+  .caption { position: absolute; left: 40px; top: 12px; font: bold 20px Arial, sans-serif; color: #fff; text-shadow: 0 1px 3px #000; }
+  .caption small { display: block; font: 14px Arial, sans-serif; color: #e6e6e6; margin-top: 3px; }
+  .view { display: none; } .view.show { display: block; } .btn.view.show { display: flex; }
+</style></head>
+<body>
+
+<div class="caption" id="cap"></div>
+
+<div class="dlg">
+  <!-- Titlebar row (y -10) and tab strip (y -5), relative to the dialog -->
+  <div class="r title" style="--x:0;--y:-10;--w:160;--h:5">BATTLE OPTIONS</div>
+  <div class="r closex" style="--x:155;--y:-10;--w:5;--h:5">✕</div>
+  <div class="r back view" data-v="res fac" style="--x:148;--y:-10;--w:6;--h:5">◀</div>
+  <!-- Non-admin strip: Admin and Factions hidden, the rest moved one slot left. 8 slots of 20 grid -->
+  <div class="r tab" style="--x:0;--y:-5;--w:20;--h:5">Player</div>
+  <div class="r tab on" style="--x:20;--y:-5;--w:20;--h:5">Commander</div>
+  <div class="r tab" style="--x:40;--y:-5;--w:20;--h:5">Towns</div>
+  <div class="r tab" style="--x:60;--y:-5;--w:20;--h:5">Garrisons</div>
+  <div class="r tab" style="--x:80;--y:-5;--w:20;--h:5">Chronicle</div>
+  <div class="r tab" style="--x:100;--y:-5;--w:20;--h:5">Players</div>
+
+  <div class="r bgpanel" style="--x:0;--y:0;--w:160;--h:100"></div>
+
+  <!-- ===================== Commander tab, base state ===================== -->
+  <div class="view" data-v="cmd">
+    <div class="r btn" style="--x:10;--y:8;--w:50;--h:14;font-size:20px">High Command Squads</div>
+    <!-- CommanderButtonsGroup at x 8, y 24: columns x 2 / 28, rows on a 10 pitch -->
+    <div class="r btn" style="--x:10;--y:24;--w:24;--h:8">Deploy Rally<br>Flag</div>
+    <div class="r btn" style="--x:36;--y:24;--w:24;--h:8">Air Support</div>
+    <div class="r btn g" style="--x:10;--y:34;--w:24;--h:8">Recruit Squad</div>
+    <div class="r btn g" style="--x:36;--y:34;--w:24;--h:8">Garrisons</div>
+    <div class="r btn g" style="--x:10;--y:44;--w:24;--h:8">Squad Composer</div>
+    <div class="r btn g" style="--x:36;--y:44;--w:24;--h:8">Customize<br>Loadouts</div>
+    <div class="r btn y" style="--x:10;--y:54;--w:24;--h:8">Garbage Clean</div>
+    <div class="r btn y" style="--x:36;--y:54;--w:24;--h:8">Persistent Save</div>
+    <div class="r btn y" style="--x:10;--y:64;--w:24;--h:8">Mission Board</div>
+    <div class="r btn y" style="--x:36;--y:64;--w:24;--h:8">Mission Area</div>
+    <div class="r btn" style="--x:10;--y:74;--w:24;--h:8">Arsenal Limits</div>
+    <div class="r btn" style="--x:36;--y:74;--w:24;--h:8">Sub-commanders</div>
+    <div class="r btn g" style="--x:10;--y:84;--w:24;--h:8">Site Upgrades</div>
+    <div class="hl" style="left:calc(9.3*var(--g));top:calc(83.3*var(--g));width:calc(25.4*var(--g));height:calc(9.4*var(--g))"></div>
+    <div class="note" style="left:calc(36*var(--g));top:calc(85.5*var(--g))">NEW: row 7, commander only</div>
+
+    <!-- Commander map x 68, y 8, 84 x 84 -->
+    <div class="r map" style="--x:68;--y:8;--w:84;--h:84" id="cmdmap"></div>
+  </div>
+
+  <!-- ===================== Site upgrades subtab ===================== -->
+  <div class="view" data-v="res fac">
+    <!-- SitesTab panel: x 0, w 52 -->
+    <div class="r label" style="--x:2;--y:3;--w:48;--h:5" id="stitle"></div>
+
+    <!-- Resource: SiteInfo full height (y 10, h 72) -->
+    <div class="r info view" data-v="res" style="--x:2;--y:10;--w:48;--h:72">
+      <p>Level 2 of 7</p>
+      <p>Current bonus: +20% income, +40% garrison limit</p>
+      <p class="small">Level bonuses, a site keeps those of lower levels:<br>
+        Level 3: Local workers: up to 3 HR per tick, shared over all resources of the map<br>
+        Level 5: Fortified compound: +50% garrison limit, rebuilding the destroyed site is free<br>
+        Level 7: Company town: the nearest rebel town within 2 km gets +1 support per tick and loses half as much from civilian deaths</p>
+      <p>Faction funds: 12400 €, HR: 18</p>
+      <p>An AI truck leaves HQ with the level, for the price plus 1 HR. Nothing is refunded if it is lost. At the site it works 120 s, paused while enemies are near.</p>
+    </div>
+    <div class="r btn view" data-v="res" style="--x:2;--y:86;--w:48;--h:8;font-size:19px">Send level 3 truck (3000 €, 1 HR)</div>
+
+    <!-- Factory: SiteInfo shrunk to h 36, production controls below -->
+    <div class="r info view" data-v="fac" style="--x:2;--y:10;--w:48;--h:36;font-size:13.5px">
+      Level 3 of 7<br>
+      Current bonus: +30% income, +60% garrison limit<br>
+      <span class="warn">Upgrade truck with level 4 on its way.</span><br>
+      Level bonuses, a site keeps those of lower levels:<br>
+      <span class="act">Level 3: Workshop: 10% off vehicles while you hold one, added to the sea port discount, at most 40% (active)</span><br>
+      Level 5: Builds wheeled APCs, armoured cars and boats too. From level 1 a factory builds light cars and trucks<br>
+      Level 7: Builds every vehicle, tracked and air included
+    </div>
+    <div class="r view" data-v="fac" style="--x:2;--y:47;--w:48;--h:4;font-size:16px">Build a vehicle, search by name:</div>
+    <div class="r edit view" data-v="fac" style="--x:2;--y:52;--w:48;--h:5">offroad</div>
+    <div class="r list view" data-v="fac" style="--x:2;--y:58;--w:48;--h:20">
+      <div>Offroad (2.0 h)</div><div class="sel">Offroad (HMG) (3.5 h)</div><div>Offroad (AT) (4.0 h)</div><div>Offroad (Repair) (2.5 h)</div><div>Offroad (Covered) (2.0 h)</div>
+    </div>
+    <div class="r btn view" data-v="fac" style="--x:2;--y:79;--w:48;--h:6">Build</div>
+    <div class="r btn dis view" data-v="fac" style="--x:2;--y:86;--w:48;--h:8;font-size:19px">Send level 4 truck (6800 €, 1 HR)</div>
+    <div class="note view" data-v="fac" style="left:calc(17*var(--g));top:calc(95.5*var(--g))">disabled: 'An upgrade truck is already on its way to …' (tooltip)</div>
+
+    <!-- SitesMap: x 54, y 2, 104 x 96 (top level, outside the panel group) -->
+    <div class="r map" style="--x:54;--y:2;--w:104;--h:96" id="sitemap"></div>
+  </div>
+</div>
+
+<script>
+// Stylised island: land polygon, roads, sea. Not the real Altis, only to place the map icons.
+function mapSvg() {
+  return `<svg viewBox="0 0 100 100" preserveAspectRatio="none">
+    <rect width="100" height="100" fill="#7ea6d6"/>
+    <path d="M6,40 C10,22 26,12 44,14 C58,8 76,10 88,20 C97,30 96,46 90,58 C86,72 74,84 58,88 C44,94 26,90 16,80 C6,70 2,54 6,40 Z" fill="#d8d2b8"/>
+    <path d="M20,44 C30,36 40,40 46,34 C54,28 62,30 70,26" stroke="#c9a86a" stroke-width=".7" fill="none"/>
+    <path d="M28,74 C36,62 44,58 52,52 C60,46 70,48 80,42" stroke="#c9a86a" stroke-width=".7" fill="none"/>
+    <path d="M46,34 C48,44 50,48 52,52 C54,60 56,70 60,82" stroke="#c9a86a" stroke-width=".7" fill="none"/>
+    <g fill="#9cbf6a" opacity=".55"><ellipse cx="34" cy="28" rx="7" ry="4"/><ellipse cx="72" cy="66" rx="9" ry="5"/><ellipse cx="24" cy="62" rx="5" ry="6"/></g>
+    <g stroke="#000" stroke-opacity=".08" stroke-width=".2">${Array.from({length:9},(_,i)=>`<line x1="${(i+1)*10}" y1="0" x2="${(i+1)*10}" y2="100"/><line x1="0" y1="${(i+1)*10}" x2="100" y2="${(i+1)*10}"/>`).join('')}</g>
+  </svg>`;
+}
+const SITES = [
+  // [icon, x%, y%, side, label]
+  ['icon_map_hq', 30, 50, 'reb', 'HQ'],
+  ['icon_map_resource', 22, 40, 'reb', 'Resources (Lv 2)'],
+  ['icon_map_resource', 63, 30, 'occ', 'Resources'],
+  ['icon_map_resource', 74, 60, 'reb', 'Resources (Lv 1)'],
+  ['icon_map_factory', 48, 56, 'reb', 'Factory (Lv 3)'],
+  ['icon_map_factory', 80, 36, 'occ', 'Factory'],
+  ['icon_map_seaport', 14, 70, 'reb', 'Sea port'],
+  ['icon_map_seaport', 62, 85, 'occ', 'Sea port'],
+  ['icon_map_city', 40, 26, 'reb', 'Kavala'],
+  ['icon_map_city', 58, 68, 'occ', 'Pyrgos'],
+];
+function fill(id, opts) {
+  const el = document.getElementById(id);
+  el.innerHTML = mapSvg() + SITES.map(([ic,x,y,s,l]) =>
+    `<div class="site ${s}" style="left:${x}%;top:${y}%"><img src="${ic}.png"><span>${l}</span></div>`).join('');
+  if (opts.sel) el.innerHTML += `<div class="selring" style="left:${opts.sel[0]}%;top:${opts.sel[1]}%"></div>`;
+  if (opts.truck) el.innerHTML += `<div class="truck" style="left:${opts.truck[0]}%;top:${opts.truck[1]}%"><i></i>Upgrade truck (Lv 4)</div>`;
+}
+const v = (location.hash || '#cmd').slice(1);
+document.querySelectorAll('.view').forEach(e => { if (e.dataset.v.split(' ').includes(v)) e.classList.add('show'); });
+const caps = {
+  cmd: ['Battle Menu (Y) → Commander tab', 'Mockup, not an in-game screenshot. New Site Upgrades button in row 7 of the commander actions.'],
+  res: ['Site Upgrades → resource selected', 'Mockup. Panel and map moved from the Buy Vehicle dialog. ◀ (Back) in the title bar returns to the Commander tab.'],
+  fac: ['Site Upgrades → factory selected, truck on its way', 'Mockup. Factory production stays in the lower half; the order button is disabled while the truck drives.'],
+};
+document.getElementById('cap').innerHTML = caps[v][0] + '<small>' + caps[v][1] + '</small>';
+document.getElementById('stitle').textContent = v === 'fac' ? 'Factory near Paros' : 'Resources near Kavala';
+if (v === 'cmd') document.getElementById('cmdmap').innerHTML = mapSvg();      // commander map: showMarkers = false
+if (v === 'res') fill('sitemap', {sel: [22, 40]});
+if (v === 'fac') fill('sitemap', {sel: [48, 56], truck: [39, 53]});
+</script>
+</body></html>
