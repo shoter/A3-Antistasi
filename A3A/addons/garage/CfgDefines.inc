@@ -79,6 +79,7 @@
 #define HR_GRG_IDC_ExtrasText 170017
 #define HR_GRG_IDC_KeyBindHint 170018
 #define HR_GRG_IDC_CapacityCount 170019
+#define HR_GRG_IDC_SuppliesText 170020
 
 //icons
 #define CheckOutIcon "\a3\ui_f\data\Map\Diary\Icons\diaryLocateTask_ca.paa"

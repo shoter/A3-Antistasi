@@ -33,6 +33,7 @@ class CfgFunctions
             class toggleConfirmBttn {};
             class toggleLock {};
             class updateCamPos {};
+            class updateSupplies {};
             class updateVehicleCount {};
             class validateGarage {};
         };

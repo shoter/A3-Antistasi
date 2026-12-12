@@ -1767,7 +1767,51 @@ class A3A_MainDialog : A3A_TabbedDialog
                     x = 10 * GRID_W;
                     y = 8 * GRID_H;
                     w = 50 * GRID_W;
-                    h = 14 * GRID_H;
+                    h = 8 * GRID_H;
+                };
+
+                // Faction fuel and munitions, between the HC squads button (y 8 to 16) and CommanderButtonsGroup
+                // (from y 24). Shown and hidden with them as one of the _baseButtons of fn_commanderTab, whose
+                // update mode writes the two texts. Visible to the commander and to sub-commanders.
+                class CommanderSuppliesGroup : A3A_ControlsGroupNoScrollbars
+                {
+                    idc = A3A_IDC_COMMANDERSUPPLIESGROUP;
+                    x = 10 * GRID_W;
+                    y = 17 * GRID_H;
+                    w = 50 * GRID_W;
+                    h = 6 * GRID_H;
+
+                    class controls
+                    {
+                        class CommanderSuppliesBackground : A3A_Background
+                        {
+                            idc = -1;
+                            x = 0;
+                            y = 0;
+                            w = 50 * GRID_W;
+                            h = 6 * GRID_H;
+                        };
+
+                        class CommanderFuelText : A3A_StructuredText
+                        {
+                            idc = A3A_IDC_COMMANDERFUELTEXT;
+                            tooltip = $STR_antistasi_dialogs_main_supplies_fuel_tooltip;
+                            x = 1 * GRID_W;
+                            y = 1 * GRID_H;
+                            w = 24 * GRID_W;
+                            h = 4.5 * GRID_H;
+                        };
+
+                        class CommanderAmmoText : A3A_StructuredText
+                        {
+                            idc = A3A_IDC_COMMANDERAMMOTEXT;
+                            tooltip = $STR_antistasi_dialogs_main_supplies_ammo_tooltip;
+                            x = 25 * GRID_W;
+                            y = 1 * GRID_H;
+                            w = 24 * GRID_W;
+                            h = 4.5 * GRID_H;
+                        };
+                    };
                 };
 
                 // Commander actions: two columns (x = 2 and 28) of seven rows, 8 high on a 10 pitch (y = 0, 10, ..., 60).

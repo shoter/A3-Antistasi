@@ -2342,6 +2342,22 @@
         <Original>Designate players who recruit their own high command squads and spend faction funds on junkyard vehicles and utility items.</Original>
         <Polish>Wyznacz graczy, którzy rekrutują własne oddziały wysokiego dowodzenia i wydają fundusze frakcji na pojazdy ze złomowiska i przedmioty użytkowe.</Polish>
       </Key>
+      <Key ID="STR_antistasi_dialogs_main_supplies_fuel">
+        <Original>Fuel: %1 L</Original>
+        <Polish>Paliwo: %1 L</Polish>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_supplies_fuel_tooltip">
+        <Original>Fuel reserve of the faction, in litres.</Original>
+        <Polish>Zapas paliwa frakcji, w litrach.</Polish>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_supplies_ammo">
+        <Original>Munitions: %1</Original>
+        <Polish>Amunicja: %1</Polish>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_supplies_ammo_tooltip">
+        <Original>Munitions reserve of the faction.</Original>
+        <Polish>Zapas amunicji frakcji.</Polish>
+      </Key>
       <Key ID="STR_antistasi_dialogs_main_mission_area_button">
         <Original>Mission Area</Original>
         <Polish>Obszar misji</Polish>

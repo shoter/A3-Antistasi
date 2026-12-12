@@ -206,6 +206,7 @@ class CfgFunctions
             class resourceCheckSkipTime {};
             class resourcesFIA {};
             class returnMuzzle {};
+            class suppliesFIA {};
             class revealToPlayer {};
             class scheduler {};
             class sellVehicle {};

@@ -149,6 +149,8 @@ _resourcesBackground = server getVariable "resourcesFIA";
 
 ["resourcesFIA", _resourcesBackground] call A3A_fnc_setStatVariable;
 ["hr", _hrBackground] call A3A_fnc_setStatVariable;
+["fuelFIA", server getVariable ["fuelFIA", 0]] call A3A_fnc_setStatVariable;
+["ammoFIA", server getVariable ["ammoFIA", 0]] call A3A_fnc_setStatVariable;
 
 private _grgData = [] call HR_GRG_fnc_getSaveData;
 private _cats = _grgData#0;

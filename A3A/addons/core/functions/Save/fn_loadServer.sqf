@@ -25,6 +25,8 @@ if (isServer) then {
 	["cityData"] call A3A_fnc_getStatVariable;
 	["radioKeys"] call A3A_fnc_getStatVariable;
 	["resourcesFIA"] call A3A_fnc_getStatVariable;
+	["fuelFIA"] call A3A_fnc_getStatVariable;
+	["ammoFIA"] call A3A_fnc_getStatVariable;
 //	["garrison"] call A3A_fnc_getStatVariable;			// loaded later if it's an old save
 	["skillFIA"] call A3A_fnc_getStatVariable;
 	["membersX"] call A3A_fnc_getStatVariable;

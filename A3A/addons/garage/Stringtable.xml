@@ -623,6 +623,18 @@
         <Turkish>İptal</Turkish>
         <Chinesesimp>取消</Chinesesimp>
       </Key>
+      <Key ID="STR_HR_GRG_Supplies_fuel">
+        <Original>Fuel:</Original>
+        <Polish>Paliwo:</Polish>
+      </Key>
+      <Key ID="STR_HR_GRG_Supplies_ammo">
+        <Original>Munitions:</Original>
+        <Polish>Amunicja:</Polish>
+      </Key>
+      <Key ID="STR_HR_GRG_Supplies_tooltip">
+        <Original>Fuel and munitions reserves of the faction</Original>
+        <Polish>Zapasy paliwa i amunicji frakcji</Polish>
+      </Key>
       <Key ID="STR_HR_GRG_Generic_capacity">
         <Original>Available space in garage</Original>
         <German>Verfügbarer Platz in Garage</German>

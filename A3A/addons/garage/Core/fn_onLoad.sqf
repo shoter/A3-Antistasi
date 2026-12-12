@@ -119,6 +119,14 @@ if (_pylonsDisabled isNotEqualTo "") then {
 [] call HR_GRG_fnc_reloadPylons;
 call HR_GRG_fnc_updateVehicleCount;
 
+//faction fuel and munitions row, refreshed once a second while the garage is open
+[] spawn {
+    while {!isNull findDisplay HR_GRG_IDD_Garage} do {
+        call HR_GRG_fnc_updateSupplies;
+        uiSleep 1;
+    };
+};
+
 
 HR_GRG_EachFrame = addMissionEventHandler ["EachFrame", {
     if (call HR_GRG_CP_closeCnd) exitWith {closeDialog 2};
