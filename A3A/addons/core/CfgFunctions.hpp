@@ -563,15 +563,7 @@ class CfgFunctions
 
         class UpgradeKits {
             file = QPATHTOFOLDER(functions\UpgradeKits);
-            class initUpgradeKits {};
-            class upgradeKitAddActions {};
             class upgradeKitAllowed {};
-            class upgradeKitBuy {};
-            class upgradeKitCall {};
-            class upgradeKitCreate {};
-            class upgradeKitPurchase {};
-            class upgradeKitRemove {};
-            class upgradeKitReturn {};
         };
 
         class SiteUpgrades {
@@ -599,19 +591,17 @@ class CfgFunctions
         class TownUpgrades {
             file = QPATHTOFOLDER(functions\TownUpgrades);
             class initTownUpgrades {};
-            class townKitHandlers {};
-            class townKitInstallStart {};
-            class townUpgradeAddActions {};
             class townUpgradeClearCity {};
-            class townUpgradeCreate {};
-            class townUpgradeDismantle {};
             class townUpgradeHas {};
-            class townUpgradeInstall {};
+            class townUpgradeLoad {};
             class townUpgradeMigrate {};
+            class townUpgradeOrder {};
             class townUpgradePrice {};
+            class townUpgradeRefusal {};
             class townUpgradeRemove {};
             class townUpgradeSabotage {};
             class townUpgradeSaveData {};
+            class townUpgradeSet {};
         };
 
         class Logistics {
