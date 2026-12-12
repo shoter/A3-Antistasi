@@ -29,13 +29,22 @@ private _fnc_placed = {
 
     // Commander and sub-commanders pay from the faction funds, everyone else from their own pocket
     private _useFactionFunds = [_unit] call A3A_fnc_isCommandStaff;
-    private _funds = if (_useFactionFunds) then { server getVariable ["resourcesFIA", 0] } else { _unit getVariable ["moneyX", 0] };
+    // Items priced in fuel or munitions are paid from the faction reserves, whoever buys
+    private _currency = [typeOf _item] call A3A_fnc_utilityItemCurrency;
+    private _funds = switch (_currency) do {
+        case "fuel": { server getVariable ["fuelFIA", 0] };
+        case "ammo": { server getVariable ["ammoFIA", 0] };
+        default { if (_useFactionFunds) then { server getVariable ["resourcesFIA", 0] } else { _unit getVariable ["moneyX", 0] } };
+    };
     if (_funds < _price) exitWith {
-        [localize "STR_A3A_Utility_Items_Purchase_Title", localize "STR_A3A_Utility_Items_Insufficient_Funds"] call A3A_fnc_customHint;
+        [localize "STR_A3A_Utility_Items_Purchase_Title", localize (["STR_A3A_Utility_Items_Insufficient_Funds", "STR_A3A_Utility_Items_Insufficient_Fuel", "STR_A3A_Utility_Items_Insufficient_Ammo"] select (["money", "fuel", "ammo"] find _currency))] call A3A_fnc_customHint;
         deleteVehicle _item;
     };
 
     if (_price > 0) then {
+        if (_currency != "money") exitWith {
+            ([[-_price, 0], [0, -_price]] select (_currency == "ammo")) remoteExecCall ["A3A_fnc_suppliesFIA", 2];
+        };
         if (_useFactionFunds) exitWith {
             [0, -_price] remoteExec ["A3A_fnc_resourcesFIA", 2];
             // The commander hears about purchases of sub-commanders
@@ -65,9 +74,14 @@ if (("cmmdr" in _flags) && player isNotEqualTo theBoss) exitwith {
     [localize "STR_antistasi_dialogs_buy_item_custom_hint_header", localize "STR_antistasi_dialogs_buy_item_custom_hint_commander_only"] call A3A_fnc_customHint;
 };
 
-private _funds = if ([_unit] call A3A_fnc_isCommandStaff) then { server getVariable ["resourcesFIA", 0] } else { _unit getVariable ["moneyX", 0] };
+private _currency = [_itemClass] call A3A_fnc_utilityItemCurrency;
+private _funds = switch (_currency) do {
+    case "fuel": { server getVariable ["fuelFIA", 0] };
+    case "ammo": { server getVariable ["ammoFIA", 0] };
+    default { if ([_unit] call A3A_fnc_isCommandStaff) then { server getVariable ["resourcesFIA", 0] } else { _unit getVariable ["moneyX", 0] } };
+};
 if (_funds < _price) exitWith {
-    [_titleStr, localize "STR_A3A_Utility_Items_Insufficient_Funds"] call A3A_fnc_customHint;
+    [_titleStr, localize (["STR_A3A_Utility_Items_Insufficient_Funds", "STR_A3A_Utility_Items_Insufficient_Fuel", "STR_A3A_Utility_Items_Insufficient_Ammo"] select (["money", "fuel", "ammo"] find _currency))] call A3A_fnc_customHint;
 };
 
 // Simple random placement

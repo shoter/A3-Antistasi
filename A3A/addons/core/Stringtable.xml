@@ -16539,6 +16539,14 @@
         <Turkish>Bu öğeyi karşılayamazsınız.</Turkish>
         <Chinesesimp>你买不起这个物品。</Chinesesimp>
       </Key>
+      <Key ID="STR_A3A_Utility_Items_Insufficient_Fuel">
+        <Original>The faction does not have enough fuel for this item.</Original>
+        <Polish>Frakcja nie ma dość paliwa na ten przedmiot.</Polish>
+      </Key>
+      <Key ID="STR_A3A_Utility_Items_Insufficient_Ammo">
+        <Original>The faction does not have enough munitions for this item.</Original>
+        <Polish>Frakcja nie ma dość amunicji na ten przedmiot.</Polish>
+      </Key>
       <Key ID="STR_A3A_Utility_Items_Last_Time_Purchase">
         <Original>You already bought one, wait %1 seconds before you can buy another.</Original>
         <Italian>Ne hai già comprato uno, attendi %1 secondi prima di comprarne un altro.</Italian>

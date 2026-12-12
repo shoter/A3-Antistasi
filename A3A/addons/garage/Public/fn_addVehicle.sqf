@@ -90,7 +90,14 @@ private _utilityRefund = {
     };
 
     deleteVehicle _object;
-    if (_toRefund > 0) then { [0,_toRefund] spawn A3A_fnc_resourcesFIA };
+    // An item bought with fuel or munitions gives them back to the faction reserves, not money
+    if (_toRefund > 0) then {
+        switch ([typeOf _object] call A3A_fnc_utilityItemCurrency) do {
+            case "fuel": { [_toRefund, 0] call A3A_fnc_suppliesFIA };
+            case "ammo": { [0, _toRefund] call A3A_fnc_suppliesFIA };
+            default { [0,_toRefund] spawn A3A_fnc_resourcesFIA };
+        };
+    };
     [_feedBack] remoteExec ["HR_GRG_fnc_Hint", _client];
     true;
 };

@@ -1062,6 +1062,7 @@ class CfgFunctions
             file = QPATHTOFOLDER(functions\UtilityItems);
             class attachedObjects {};
             class buyItem {};
+            class utilityItemCurrency {};
             class carryItem {};
             class dropItem {};
             class initObject {};

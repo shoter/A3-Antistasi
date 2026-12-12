@@ -21,13 +21,17 @@ private _repairStation = FactionGet(reb,"vehicleRepairStation");
 
 // TODO: Name should be stringtabled somewhere
 
+// Entry: [class, price, name key, icon type, flags, currency]. Currency is optional: "money" (default), "fuel" or "ammo".
+// Fuel and munitions prices are paid from the faction reserves (A3A_fnc_suppliesFIA) by whoever buys, and a sold item
+// gives them back to the reserves. Read the currency with A3A_fnc_utilityItemCurrency.
+
 private _items = [
     [FactionGet(reb,"surrenderCrate"), 10, "lootbox", "gear", ["move", "loot"]],
-    [_fuelDrum#0, _fuelDrum#1, "fueldrum", "refuel", ["fuel", "move", "save"]],
+    [_fuelDrum#0, _fuelDrum#1, "fueldrum", "refuel", ["fuel", "move", "save"], "fuel"],
     [_fuelTank#0, _fuelTank#1, "fueltank", "refuel", ["cmmdr", "fuel", "place", "move", "rotate", "save"]],
     [_medTent#0, _medTent#1, "medicaltent", "heal", ["place", "move", "rotate", "pack"]],
-    [_ammoStation#0, _ammoStation#1, "ammostation", "rearm", ["ammo", "place", "move", "rotate", "save"]],
-    [_ammoContainer#0, _ammoContainer#1, "ammocontainer", "rearm", ["cmmdr", "ammo", "place", "move", "rotate", "save"]],
+    [_ammoStation#0, _ammoStation#1, "ammostation", "rearm", ["ammo", "place", "move", "rotate", "save"], "ammo"],
+    [_ammoContainer#0, _ammoContainer#1, "ammocontainer", "rearm", ["cmmdr", "ammo", "place", "move", "rotate", "save"], "ammo"],
     [_repairStation#0, _repairStation#1, "repairstation", "repair", ["cmmdr", "place", "move", "rotate", "pack", "save"]],
     [FactionGet(reb,"vehicleLightSource"), 25, "light", "", ["move"]],           // note: If we do want this saved, need to switch saveLoop to nearObjects
     ["Land_PlasticCase_01_medium_F", 100, "buildboxsmall", "", ["place", "move", "build"]],

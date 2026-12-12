@@ -234,6 +234,18 @@
         <Turkish>Eşyayı Satın Al</Turkish>
         <Chinesesimp>购买物品</Chinesesimp>
       </Key>
+      <Key ID="STR_antistasi_dialogs_buy_item_price_fuel">
+        <Original>%1 L fuel</Original>
+        <Polish>%1 L paliwa</Polish>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_buy_item_price_ammo">
+        <Original>%1 munitions</Original>
+        <Polish>%1 amunicji</Polish>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_buy_item_supplies_tooltip">
+        <Original>Buy %1 for %2 from the faction reserve</Original>
+        <Polish>Kup %1 za %2 z rezerw frakcji</Polish>
+      </Key>
       <Key ID="STR_antistasi_dialogs_buy_item_tooltip">
         <Original>Buy %1 for %2 %3</Original>
         <German>Kaufe %1 für %2 %3</German>
