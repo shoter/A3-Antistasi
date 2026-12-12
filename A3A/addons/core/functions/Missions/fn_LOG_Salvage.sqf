@@ -129,6 +129,7 @@ if (_timeout && alive _box) then {
 } else {
 	[_taskId, "LOG", "SUCCEEDED"] call A3A_fnc_taskSetState;
 	[0,300*_bonus] remoteExec ["A3A_fnc_resourcesFIA",2];
+	[A3A_REWARD_SALVAGE_FUEL*_bonus, 0] remoteExec ["A3A_fnc_suppliesReward",2];
 	[30*_bonus, true, _box, 500] call A3A_tasks_fnc_rewardPlayers;     // any players in retrieval group within 500m
 	Info("Mission Succeeded");
 };

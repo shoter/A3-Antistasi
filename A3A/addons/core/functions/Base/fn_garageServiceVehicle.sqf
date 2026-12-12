@@ -75,7 +75,11 @@ if (_rearm) then {
         _x params ["_mag", "_turret", "_rounds"];
         private _val = _magsHM getOrDefault [toLower _mag + str _turret, [_mag, _turret, 0, 0, -1], true];
         _val set [3, (_val # 3) + _rounds];
-        if (_val # 4 < 0) then { _val set [4, ([_mag, "mag"] call A3A_GUI_fnc_calculateItemPrice) * A3A_REARM_PRICE_MUL] };
+        // The item price is for a whole magazine, the rearm dialog divides it by the rounds in it as well
+        if (_val # 4 < 0) then {
+            private _perMag = getNumber (configFile >> "CfgMagazines" >> _mag >> "count") max 1;
+            _val set [4, ([_mag, "mag"] call A3A_GUI_fnc_calculateItemPrice) * A3A_REARM_PRICE_MUL / _perMag];
+        };
     } forEach _defaultMags;
 
     isNil {

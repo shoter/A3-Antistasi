@@ -214,6 +214,7 @@ class CfgFunctions
             class garageUnloadCargo {};
             class hqRestoreVehicles {};
             class suppliesFIA {};
+            class suppliesReward {};
             class suppliesFormat {};
             class revealToPlayer {};
             class scheduler {};

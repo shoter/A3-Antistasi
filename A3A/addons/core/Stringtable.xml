@@ -17073,6 +17073,14 @@
       <Key ID="STR_A3A_fn_siteUpgrades_info_max">
         <Original>No higher upgrade level is on sale.</Original>
       </Key>
+      <Key ID="STR_A3A_fn_suppliesReward_title">
+        <Original>Supplies captured</Original>
+        <Polish>Zdobyto zaopatrzenie</Polish>
+      </Key>
+      <Key ID="STR_A3A_fn_suppliesReward_text">
+        <Original>Added to the faction reserves: %1 L fuel, %2 munitions.</Original>
+        <Polish>Dodano do rezerw frakcji: %1 L paliwa, %2 amunicji.</Polish>
+      </Key>
       <Key ID="STR_A3A_fn_garageLoad_loaded">
         <Original>Loaded from the faction reserves: %1 L fuel, %2 munitions.</Original>
         <Polish>Załadowano z rezerw frakcji: %1 L paliwa, %2 amunicji.</Polish>

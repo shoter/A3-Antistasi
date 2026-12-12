@@ -1,4 +1,4 @@
-// @description: Faction fuel and munitions start at zero, add up, round to whole numbers and never drop below zero
+// @description: Faction fuel and munitions start with the starting reserves, add up, round to whole numbers and never drop below zero
 // @timeout: 60
 // @start: new
 // @world: Altis
@@ -6,8 +6,12 @@
 
 private _oldFuel = server getVariable ["fuelFIA", -1];
 private _oldAmmo = server getVariable ["ammoFIA", -1];
-ASSERT_EQ(_oldFuel, 0, "fuel starts at 0 on a new campaign");
-ASSERT_EQ(_oldAmmo, 0, "munitions start at 0 on a new campaign");
+ASSERT_EQ(_oldFuel, 300, "a new campaign starts with 300 L of fuel");
+ASSERT_EQ(_oldAmmo, 1500, "a new campaign starts with 1500 munitions");
+// The rest counts from empty reserves
+server setVariable ["fuelFIA", 0, true];
+server setVariable ["ammoFIA", 0, true];
+SETTLE;
 
 private _added = [500, 40] call A3A_fnc_suppliesFIA;
 private _want = [500, 40];

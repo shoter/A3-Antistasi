@@ -69,3 +69,33 @@ ASSERT(_fractionAfter > 0.99, "the gun is full again");
 deleteVehicle _veh;
 server setVariable ["fuelFIA", _oldFuel, true];
 server setVariable ["ammoFIA", _oldAmmo, true];
+
+// ---- Balance: a round costs its share of the magazine price, a full HMG rearm is a few hundred munitions
+private _veh2 = createVehicle ["I_G_Offroad_01_armed_F", [240, 200, 0], [], 0, "NONE"];
+_veh2 allowDamage false;
+_veh2 setVehicleAmmo 0;
+server setVariable ["ammoFIA", 100000, true];
+SETTLE;
+private _spentFull = [_veh2, false, true, objNull, 0] call A3A_fnc_garageServiceVehicle;
+ASSERT(_spentFull select 1 > 50, "a full rearm costs something");
+ASSERT(_spentFull select 1 < 2000, "a full HMG rearm is not priced per magazine");
+deleteVehicle _veh2;
+
+// ---- A captured stock goes to the reserves
+server setVariable ["fuelFIA", 0, true];
+server setVariable ["ammoFIA", 0, true];
+SETTLE;
+[120, 340] call A3A_fnc_suppliesReward;
+SETTLE;
+ASSERT_EQ(server getVariable "fuelFIA", 120, "reward fuel added");
+ASSERT_EQ(server getVariable "ammoFIA", 340, "reward munitions added");
+
+// ---- A bought fuel drum holds the litres it costs, a fuel truck is capped
+private _drumData = A3A_faction_reb get "vehicleFuelDrum";
+private _drumLitres = [_drumData select 0] call A3A_fnc_fuelCargoCapacity;
+ASSERT_EQ(_drumLitres, _drumData select 1, "the fuel drum holds what it costs");
+private _truckLitres = ["C_Van_01_fuel_F"] call A3A_fnc_fuelCargoCapacity;
+ASSERT_EQ(_truckLitres, 2000, "a vanilla fuel truck holds 2000 L");
+
+server setVariable ["fuelFIA", _oldFuel, true];
+server setVariable ["ammoFIA", _oldAmmo, true];

@@ -24,4 +24,9 @@ params [["_vehicle", "", ["", objNull]]];
 private _cfg = if (_vehicle isEqualType objNull) then { configOf _vehicle } else { configFile >> "CfgVehicles" >> _vehicle };
 
 if (missionNamespace getVariable ["A3A_hasACE", false]) exitWith { (getNumber (_cfg >> "ace_refuel_fuelCargo")) max 0 };
-((getNumber (_cfg >> "transportFuel")) max 0) min A3A_FUEL_CARGO_CAP;
+private _capacity = ((getNumber (_cfg >> "transportFuel")) max 0) min A3A_FUEL_CARGO_CAP;
+if (_capacity <= 0) exitWith { 0 };
+// A fuel drum or fuel tank bought with fuel holds exactly the litres it cost
+private _item = if (isNil "A3A_utilityItemHM") then { [] } else { A3A_utilityItemHM getOrDefault [configName _cfg, []] };
+if (_item param [5, "money"] isEqualTo "fuel") exitWith { (_item # 1) max 0 };
+_capacity;
