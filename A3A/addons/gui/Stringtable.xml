@@ -3454,6 +3454,24 @@
       <Key ID="STR_antistasi_dialogs_main_admin_cheat_junkyard_button">
         <Original>Finish repairs</Original>
       </Key>
+      <Key ID="STR_antistasi_dialogs_main_admin_cheat_fuel_label">
+        <Original>Fuel reserve (0 - 10 000 000 L)</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_admin_cheat_fuel_button">
+        <Original>Set fuel</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_admin_cheat_ammo_label">
+        <Original>Munitions reserve (0 - 10 000 000)</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_admin_cheat_ammo_button">
+        <Original>Set munitions</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_admin_cheat_fuel_done">
+        <Original>Fuel reserve set to %1 L.</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_admin_cheat_ammo_done">
+        <Original>Munitions reserve set to %1.</Original>
+      </Key>
       <Key ID="STR_antistasi_dialogs_main_admin_cheat_money_done">
         <Original>Faction money set to %1 €.</Original>
       </Key>

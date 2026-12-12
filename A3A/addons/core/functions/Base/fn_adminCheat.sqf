@@ -61,6 +61,20 @@ switch (_action) do
         _result = format [localize "STR_antistasi_dialogs_main_admin_cheat_hr_done", _value toFixed 0];
     };
 
+    case ("fuel"):
+    {
+        _value = ((round _value) max 0) min 10000000;
+        server setVariable ["fuelFIA", _value, true];
+        _result = format [localize "STR_antistasi_dialogs_main_admin_cheat_fuel_done", _value toFixed 0];
+    };
+
+    case ("ammo"):
+    {
+        _value = ((round _value) max 0) min 10000000;
+        server setVariable ["ammoFIA", _value, true];
+        _result = format [localize "STR_antistasi_dialogs_main_admin_cheat_ammo_done", _value toFixed 0];
+    };
+
     case ("factories"):
     {
         if (isNil "A3A_factoryBuilds") exitWith { _result = localize "STR_antistasi_dialogs_main_admin_cheat_not_ready" };

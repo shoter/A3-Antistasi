@@ -1,6 +1,6 @@
 /*
 Maintainer: Shoter
-    Handles the Cheat Menu subtab of the Admin tab: set the faction money or HR, finish every factory build
+    Handles the Cheat Menu subtab of the Admin tab: set the faction money, HR, fuel or munitions, finish every factory build
     and finish every junkyard repair. The server does the work and checks the admin again (A3A_fnc_adminCheat).
 
 Arguments:
@@ -59,6 +59,8 @@ switch (_mode) do
         // Start from what the faction has now
         (_display displayCtrl A3A_IDC_ADMINCHEATMONEYEDIT) ctrlSetText ((((server getVariable ["resourcesFIA", 0]) max 0) min 1000000) toFixed 0);
         (_display displayCtrl A3A_IDC_ADMINCHEATHREDIT) ctrlSetText ((((server getVariable ["hr", 0]) max 0) min 1000) toFixed 0);
+        (_display displayCtrl A3A_IDC_ADMINCHEATFUELEDIT) ctrlSetText ((((server getVariable ["fuelFIA", 0]) max 0) min 10000000) toFixed 0);
+        (_display displayCtrl A3A_IDC_ADMINCHEATAMMOEDIT) ctrlSetText ((((server getVariable ["ammoFIA", 0]) max 0) min 10000000) toFixed 0);
     };
 
     case ("setMoney"):
@@ -73,6 +75,20 @@ switch (_mode) do
         private _amount = [A3A_IDC_ADMINCHEATHREDIT, 1000] call _fnc_amount;
         ServerInfo_1("Admin cheat: faction HR set to %1", _amount);
         ["hr", _amount] remoteExecCall ["A3A_fnc_adminCheat", 2];
+    };
+
+    case ("setFuel"):
+    {
+        private _amount = [A3A_IDC_ADMINCHEATFUELEDIT, 10000000] call _fnc_amount;
+        ServerInfo_1("Admin cheat: fuel reserve set to %1", _amount);
+        ["fuel", _amount] remoteExecCall ["A3A_fnc_adminCheat", 2];
+    };
+
+    case ("setAmmo"):
+    {
+        private _amount = [A3A_IDC_ADMINCHEATAMMOEDIT, 10000000] call _fnc_amount;
+        ServerInfo_1("Admin cheat: munitions reserve set to %1", _amount);
+        ["ammo", _amount] remoteExecCall ["A3A_fnc_adminCheat", 2];
     };
 
     case ("completeFactories"):

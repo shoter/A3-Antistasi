@@ -118,19 +118,37 @@ HR_GRG_curAnims = _customisation#1;
 [HR_GRG_previewVeh, HR_GRG_curTexture, HR_GRG_curAnims] call BIS_fnc_initVehicle;
 
 //update source panel
-_ctrlSourcePanelAmmo ctrlSetStructuredText composeText ["   ", image RearmIcon, " ", image (checkboxTextures select (HR_GRG_hasAmmoSource && !(HR_GRG_ServiceDisabled_Rearm || HR_GRG_useNewRearmSys)))];
-_ctrlSourcePanelAmmo ctrlSetTooltip ([
-    localize "STR_HR_GRG_SourcePanel_toolTip_Ammo_Unavailable"
-    , localize "STR_HR_GRG_SourcePanel_toolTip_Ammo_Available"
-    , localize "STR_HR_GRG_SourcePanel_toolTip_Ammo_Disabled"
-] select (if (HR_GRG_ServiceDisabled_Rearm || HR_GRG_useNewRearmSys) then {2} else {HR_GRG_hasAmmoSource}));
+// Antistasi: fuel and munitions come from the faction reserves (Refuel from HQ / Rearm from HQ checkboxes), fuel and
+// ammo trucks are stored empty. The ammo and fuel rows show whether the reserve holds anything
+private _hasReserves = !isNil "A3A_fnc_garageServiceVehicle" && {!isNil "server"};
+private _reserveFuel = if (_hasReserves) then { server getVariable ["fuelFIA", 0] } else { 0 };
+private _reserveAmmo = if (_hasReserves) then { server getVariable ["ammoFIA", 0] } else { 0 };
 
-_ctrlSourcePanelFuel ctrlSetStructuredText composeText ["   ", image RefuelIcon, " ", image (checkboxTextures select (HR_GRG_hasFuelSource && !HR_GRG_ServiceDisabled_Refuel))];
-_ctrlSourcePanelFuel ctrlSetTooltip ([
-    localize "STR_HR_GRG_SourcePanel_toolTip_Fuel_Unavailable"
-    , localize "STR_HR_GRG_SourcePanel_toolTip_Fuel_Available"
-    , localize "STR_HR_GRG_SourcePanel_toolTip_Fuel_Disabled"
-] select (if (HR_GRG_ServiceDisabled_Refuel) then {2} else {HR_GRG_hasFuelSource}));
+if (_hasReserves && !HR_GRG_ServiceDisabled_Rearm) then {
+    _ctrlSourcePanelAmmo ctrlSetStructuredText composeText ["   ", image RearmIcon, " ", image (checkboxTextures select (_reserveAmmo > 0))];
+    _ctrlSourcePanelAmmo ctrlSetTooltip localize (["STR_HR_GRG_SourcePanel_toolTip_Ammo_ReserveEmpty", "STR_HR_GRG_SourcePanel_toolTip_Ammo_Reserve"] select (_reserveAmmo > 0));
+} else {
+    _ctrlSourcePanelAmmo ctrlSetStructuredText composeText ["   ", image RearmIcon, " ", image (checkboxTextures select (HR_GRG_hasAmmoSource && !(HR_GRG_ServiceDisabled_Rearm || HR_GRG_useNewRearmSys)))];
+    _ctrlSourcePanelAmmo ctrlSetTooltip ([
+        localize "STR_HR_GRG_SourcePanel_toolTip_Ammo_Unavailable"
+        , localize "STR_HR_GRG_SourcePanel_toolTip_Ammo_Available"
+        , localize "STR_HR_GRG_SourcePanel_toolTip_Ammo_Disabled"
+    ] select (if (HR_GRG_ServiceDisabled_Rearm || HR_GRG_useNewRearmSys) then {2} else {HR_GRG_hasAmmoSource}));
+};
+
+// Fuel trucks stored before the reserves existed still hold fuel, they keep the old wording
+private _legacyFuel = call HR_GRG_fnc_getTotalFuelCargo;
+if (_hasReserves && !HR_GRG_ServiceDisabled_Refuel && _legacyFuel <= 0) then {
+    _ctrlSourcePanelFuel ctrlSetStructuredText composeText ["   ", image RefuelIcon, " ", image (checkboxTextures select (_reserveFuel > 0))];
+    _ctrlSourcePanelFuel ctrlSetTooltip localize (["STR_HR_GRG_SourcePanel_toolTip_Fuel_ReserveEmpty", "STR_HR_GRG_SourcePanel_toolTip_Fuel_Reserve"] select (_reserveFuel > 0));
+} else {
+    _ctrlSourcePanelFuel ctrlSetStructuredText composeText ["   ", image RefuelIcon, " ", image (checkboxTextures select (HR_GRG_hasFuelSource && !HR_GRG_ServiceDisabled_Refuel))];
+    _ctrlSourcePanelFuel ctrlSetTooltip ([
+        localize "STR_HR_GRG_SourcePanel_toolTip_Fuel_Unavailable"
+        , localize "STR_HR_GRG_SourcePanel_toolTip_Fuel_Available"
+        , localize "STR_HR_GRG_SourcePanel_toolTip_Fuel_Disabled"
+    ] select (if (HR_GRG_ServiceDisabled_Refuel) then {2} else {HR_GRG_hasFuelSource}));
+};
 
 _ctrlSourcePanelRepair ctrlSetStructuredText composeText ["   ", image RepairIcon, " ", image (checkboxTextures select (HR_GRG_hasRepairSource && !HR_GRG_ServiceDisabled_Repair))];
 _ctrlSourcePanelRepair ctrlSetTooltip ([
@@ -231,7 +249,7 @@ private _vehicleState = composeText [
 ] setAttributes ["align", "center"];
 
 // update remainingfuel from sources available for refueling
-private _availableFuel = call HR_GRG_fnc_getTotalFuelCargo;
+private _availableFuel = _legacyFuel;
 private _maxFuel = getNumber ( configOf HR_GRG_previewVeh / (if (A3A_hasACE) then {"ace_refuel_fuelCapacity"} else {"fuelCapacity"}) );
 private _requiredFuel = _maxFuel - (fuel HR_GRG_previewVeh * _maxFuel);
 private _refuelHintText = if (_requiredFuel < _availableFuel) then {
@@ -244,6 +262,16 @@ private _refuelHintText = if (_requiredFuel < _availableFuel) then {
     }
 };
 private _refuelInfo = composeText [_refuelHintText, lineBreak, localize "STR_HR_GRG_Refuel_factionFuel", " ", [_availableFuel, "L"] call HR_GRG_fnc_prefix];
+// Antistasi: without fuel left in old garaged fuel trucks, say what Refuel from HQ can do for this vehicle
+if (_hasReserves && _legacyFuel <= 0) then {
+    private _needLitres = ceil _requiredFuel;
+    _refuelInfo = composeText [call {
+        if (_maxFuel <= 0 || _needLitres <= 0) exitWith { localize "STR_HR_GRG_Refuel_reserveTankFull" };
+        if (_reserveFuel <= 0) exitWith { localize "STR_HR_GRG_Refuel_reserveEmpty" };
+        if (_reserveFuel >= _needLitres) exitWith { format [localize "STR_HR_GRG_Refuel_reserveFull", _needLitres] };
+        format [localize "STR_HR_GRG_Refuel_reservePartial", floor (((_maxFuel - _requiredFuel + _reserveFuel) / _maxFuel) * 100), "%"]
+    }];
+};
 
 //Crew
 private _fullCrew = fullCrew [HR_GRG_previewVeh, "", true];

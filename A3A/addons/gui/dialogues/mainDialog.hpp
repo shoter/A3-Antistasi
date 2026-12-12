@@ -2830,7 +2830,7 @@ class A3A_MainDialog : A3A_TabbedDialog
                     x = 8 * GRID_W;
                     y = 12 * GRID_H;
                     w = 144 * GRID_W;
-                    h = 54 * GRID_H;
+                    h = 78 * GRID_H;
                 };
 
                 class AdminCheatMoneyLabel : A3A_Text
@@ -2943,6 +2943,76 @@ class A3A_MainDialog : A3A_TabbedDialog
                     onButtonClick = "[""repairJunkyard""] call A3A_GUI_fnc_adminCheatTab;";
                     x = 106 * GRID_W;
                     y = 52 * GRID_H;
+                    w = 42 * GRID_W;
+                    h = 8 * GRID_H;
+                };
+
+                class AdminCheatFuelLabel : A3A_Text
+                {
+                    idc = -1;
+                    text = $STR_antistasi_dialogs_main_admin_cheat_fuel_label;
+                    sizeEx = GUI_TEXT_SIZE_MEDIUM;
+                    x = 12 * GRID_W;
+                    y = 65 * GRID_H;
+                    w = 62 * GRID_W;
+                    h = 6 * GRID_H;
+                };
+
+                class AdminCheatFuelEdit : A3A_Edit
+                {
+                    idc = A3A_IDC_ADMINCHEATFUELEDIT;
+                    style = ST_RIGHT;
+                    text = "0";
+                    maxChars = 8;
+                    sizeEx = GUI_TEXT_SIZE_MEDIUM;
+                    x = 76 * GRID_W;
+                    y = 65 * GRID_H;
+                    w = 26 * GRID_W;
+                    h = 6 * GRID_H;
+                };
+
+                class AdminCheatFuelButton : A3A_Button
+                {
+                    idc = -1;
+                    text = $STR_antistasi_dialogs_main_admin_cheat_fuel_button;
+                    onButtonClick = "[""setFuel""] call A3A_GUI_fnc_adminCheatTab;";
+                    x = 106 * GRID_W;
+                    y = 64 * GRID_H;
+                    w = 42 * GRID_W;
+                    h = 8 * GRID_H;
+                };
+
+                class AdminCheatAmmoLabel : A3A_Text
+                {
+                    idc = -1;
+                    text = $STR_antistasi_dialogs_main_admin_cheat_ammo_label;
+                    sizeEx = GUI_TEXT_SIZE_MEDIUM;
+                    x = 12 * GRID_W;
+                    y = 77 * GRID_H;
+                    w = 62 * GRID_W;
+                    h = 6 * GRID_H;
+                };
+
+                class AdminCheatAmmoEdit : A3A_Edit
+                {
+                    idc = A3A_IDC_ADMINCHEATAMMOEDIT;
+                    style = ST_RIGHT;
+                    text = "0";
+                    maxChars = 8;
+                    sizeEx = GUI_TEXT_SIZE_MEDIUM;
+                    x = 76 * GRID_W;
+                    y = 77 * GRID_H;
+                    w = 26 * GRID_W;
+                    h = 6 * GRID_H;
+                };
+
+                class AdminCheatAmmoButton : A3A_Button
+                {
+                    idc = -1;
+                    text = $STR_antistasi_dialogs_main_admin_cheat_ammo_button;
+                    onButtonClick = "[""setAmmo""] call A3A_GUI_fnc_adminCheatTab;";
+                    x = 106 * GRID_W;
+                    y = 76 * GRID_H;
                     w = 42 * GRID_W;
                     h = 8 * GRID_H;
                 };

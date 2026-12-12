@@ -1116,6 +1116,30 @@
         <Turkish>Direk %1</Turkish>
         <Chinesesimp>挂架 %1</Chinesesimp>
       </Key>
+      <Key ID="STR_HR_GRG_Refuel_reserveTankFull">
+        <Original>The tank is full</Original>
+      </Key>
+      <Key ID="STR_HR_GRG_Refuel_reserveEmpty">
+        <Original>Refuel from HQ: the fuel reserve is empty</Original>
+      </Key>
+      <Key ID="STR_HR_GRG_Refuel_reserveFull">
+        <Original>Refuel from HQ fills the tank for %1 L</Original>
+      </Key>
+      <Key ID="STR_HR_GRG_Refuel_reservePartial">
+        <Original>Refuel from HQ fills the tank to %1%2, the reserve is short</Original>
+      </Key>
+      <Key ID="STR_HR_GRG_SourcePanel_toolTip_Fuel_Reserve">
+        <Original>The HQ fuel reserve holds fuel. Tick Refuel from HQ to refuel vehicles you take out</Original>
+      </Key>
+      <Key ID="STR_HR_GRG_SourcePanel_toolTip_Fuel_ReserveEmpty">
+        <Original>The HQ fuel reserve is empty, vehicles you take out are not refuelled</Original>
+      </Key>
+      <Key ID="STR_HR_GRG_SourcePanel_toolTip_Ammo_Reserve">
+        <Original>The HQ munitions reserve holds munitions. Tick Rearm from HQ to rearm vehicles you take out</Original>
+      </Key>
+      <Key ID="STR_HR_GRG_SourcePanel_toolTip_Ammo_ReserveEmpty">
+        <Original>The HQ munitions reserve is empty, vehicles you take out are not rearmed</Original>
+      </Key>
       <Key ID="STR_HR_GRG_Refuel_factionFuel">
         <Original>Factions has</Original>
         <German>Fraktion hat</German>
