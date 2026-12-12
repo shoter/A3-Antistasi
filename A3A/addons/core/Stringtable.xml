@@ -17065,6 +17065,26 @@
       <Key ID="STR_A3A_fn_siteUpgrades_info_max">
         <Original>No higher upgrade level is on sale.</Original>
       </Key>
+      <Key ID="STR_A3A_fn_garageService_title">
+        <Original>Garage service</Original>
+        <Polish>Serwis garażu</Polish>
+      </Key>
+      <Key ID="STR_A3A_fn_garageService_fuel">
+        <Original>Refuelled with %1 L from the faction reserve.</Original>
+        <Polish>Zatankowano %1 L z rezerwy frakcji.</Polish>
+      </Key>
+      <Key ID="STR_A3A_fn_garageService_ammo">
+        <Original>Rearmed for %1 munitions from the faction reserve.</Original>
+        <Polish>Uzbrojono za %1 amunicji z rezerwy frakcji.</Polish>
+      </Key>
+      <Key ID="STR_A3A_fn_garageService_fuelShort">
+        <Original>The fuel reserve did not cover a full tank.</Original>
+        <Polish>Rezerwa paliwa nie wystarczyła na pełny bak.</Polish>
+      </Key>
+      <Key ID="STR_A3A_fn_garageService_ammoShort">
+        <Original>The munitions reserve did not cover a full load.</Original>
+        <Polish>Rezerwa amunicji nie wystarczyła na pełny zapas.</Polish>
+      </Key>
       <Key ID="STR_A3A_fn_resourceProduction_title">
         <Original>Resource production</Original>
       </Key>

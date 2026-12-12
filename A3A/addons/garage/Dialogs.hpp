@@ -44,7 +44,7 @@ class HR_GRG_VehicleSelect
             x = SCREEN_LEFT;
             y = SCREEN_TOP + 4 * GRID_NOUISCALE_H;
             w = 39 * GRID_NOUISCALE_W;
-            h = safeZoneH - (17 * GRID_NOUISCALE_H); // Screen height - title, supplies rows and buttons height
+            h = safeZoneH - (21 * GRID_NOUISCALE_H); // Screen height - title, supplies rows, service row and buttons height
             size = TEXT_SIZE_MEDIUM;
             rowHeight = 3 * GRID_NOUISCALE_H;
             onMouseButtonClick = "_this call HR_GRG_fnc_selectionChange;";
@@ -56,11 +56,68 @@ class HR_GRG_VehicleSelect
         {
             idc = HR_GRG_IDC_SuppliesText;
             x = SCREEN_LEFT;
-            y = SCREEN_BOTTOM - 13 * GRID_NOUISCALE_H;
+            y = SCREEN_BOTTOM - 17 * GRID_NOUISCALE_H;
             w = 39 * GRID_NOUISCALE_W;
             h = 6 * GRID_NOUISCALE_H;
             size = TEXT_SIZE_MEDIUM;
             tooltip = $STR_HR_GRG_Supplies_tooltip;
+        };
+
+        // "Refuel from HQ" and "Rearm from HQ": a vehicle taken out is topped up from the faction reserves.
+        // Between the supplies lines (above) and the bottom left buttons (below). Set up by HR_GRG_fnc_onLoad,
+        // read by HR_GRG_fnc_confirm through HR_GRG_serviceRefuel and HR_GRG_serviceRearm.
+        class HR_GRG_ServiceControlsGroup: HR_GRG_RscControlsGroup
+        {
+            idc = -1;
+            x = SCREEN_LEFT;
+            y = SCREEN_BOTTOM - 11 * GRID_NOUISCALE_H;
+            w = 39 * GRID_NOUISCALE_W;
+            h = 4 * GRID_NOUISCALE_H;
+
+            class controls
+            {
+                // Fills the whole row on purpose, the checkboxes and labels below are drawn on top of it
+                class HR_GRG_ServiceBackground: HR_GRG_RscText
+                {
+                    x = 0;
+                    y = 0;
+                    w = 39 * GRID_NOUISCALE_W;
+                    h = 4 * GRID_NOUISCALE_H;
+                };
+                class HR_GRG_ServiceRefuelCheckbox: HR_GRG_RscCheckBox
+                {
+                    idc = HR_GRG_IDC_ServiceRefuelCheckbox;
+                    tooltip = $STR_HR_GRG_Service_refuel_tooltip;
+                    x = 1 * GRID_NOUISCALE_W;
+                    y = 0.5 * GRID_NOUISCALE_H;
+                    w = 3 * GRID_NOUISCALE_W;
+                    h = 3 * GRID_NOUISCALE_H;
+                };
+                class HR_GRG_ServiceRefuelLabel: HR_GRG_RscText
+                {
+                    text = $STR_HR_GRG_Service_refuel;
+                    tooltip = $STR_HR_GRG_Service_refuel_tooltip;
+                    colorBackground[] = {0,0,0,0};
+                    sizeEx = TEXT_SIZE_MEDIUM;
+                    x = 4 * GRID_NOUISCALE_W;
+                    y = 0.5 * GRID_NOUISCALE_H;
+                    w = 15 * GRID_NOUISCALE_W;
+                    h = 3 * GRID_NOUISCALE_H;
+                };
+                class HR_GRG_ServiceRearmCheckbox: HR_GRG_ServiceRefuelCheckbox
+                {
+                    idc = HR_GRG_IDC_ServiceRearmCheckbox;
+                    tooltip = $STR_HR_GRG_Service_rearm_tooltip;
+                    x = 20 * GRID_NOUISCALE_W;
+                };
+                class HR_GRG_ServiceRearmLabel: HR_GRG_ServiceRefuelLabel
+                {
+                    text = $STR_HR_GRG_Service_rearm;
+                    tooltip = $STR_HR_GRG_Service_rearm_tooltip;
+                    x = 23 * GRID_NOUISCALE_W;
+                    w = 16 * GRID_NOUISCALE_W;
+                };
+            };
         };
         class HR_GRG_ListCars: HR_GRG_ListCarsUndercover
         {

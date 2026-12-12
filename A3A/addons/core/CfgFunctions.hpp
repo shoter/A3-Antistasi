@@ -206,6 +206,7 @@ class CfgFunctions
             class resourceCheckSkipTime {};
             class resourcesFIA {};
             class returnMuzzle {};
+            class garageServiceVehicle {};
             class suppliesFIA {};
             class suppliesFormat {};
             class revealToPlayer {};

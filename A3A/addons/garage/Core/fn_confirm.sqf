@@ -27,6 +27,13 @@ private _fnc_placed = {
     if (!isNull _veh && !HR_GRG_ServiceDisabled_Refuel) then {
         [_veh] remoteExecCall ["HR_GRG_fnc_refuelVehicleFromSources", 2];
     };
+    // Antistasi: top up from the faction fuel and munitions reserves when the garage checkboxes are ticked.
+    // Runs on the server after the refuel from garaged fuel sources above
+    private _refuel = missionNamespace getVariable ["HR_GRG_serviceRefuel", false];
+    private _rearm = missionNamespace getVariable ["HR_GRG_serviceRearm", false];
+    if (!isNull _veh && {_refuel || _rearm} && {!isNil "A3A_fnc_garageServiceVehicle"}) then {
+        [_veh, _refuel, _rearm, player] remoteExec ["A3A_fnc_garageServiceVehicle", 2];
+    };
     _veh call HR_GRG_fnc_vehInit;
 
     private _fnc = if (!isNull _veh) then {"HR_GRG_fnc_removeFromPool"} else {"HR_GRG_fnc_releaseAllVehicles"};

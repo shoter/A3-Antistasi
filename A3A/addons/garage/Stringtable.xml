@@ -631,6 +631,22 @@
         <Original>Munitions:</Original>
         <Polish>Amunicja:</Polish>
       </Key>
+      <Key ID="STR_HR_GRG_Service_refuel">
+        <Original>Refuel from HQ</Original>
+        <Polish>Tankuj z HQ</Polish>
+      </Key>
+      <Key ID="STR_HR_GRG_Service_rearm">
+        <Original>Rearm from HQ</Original>
+        <Polish>Uzbrajaj z HQ</Polish>
+      </Key>
+      <Key ID="STR_HR_GRG_Service_refuel_tooltip">
+        <Original>A vehicle you take out is refuelled from the faction fuel reserve, one litre per litre of its tank.</Original>
+        <Polish>Wyjmowany pojazd jest tankowany z rezerwy paliwa frakcji, litr za litr baku.</Polish>
+      </Key>
+      <Key ID="STR_HR_GRG_Service_rearm_tooltip">
+        <Original>A vehicle you take out is rearmed from the faction munitions reserve. Pylons are not rearmed.</Original>
+        <Polish>Wyjmowany pojazd jest uzbrajany z rezerwy amunicji frakcji. Pylony nie są uzbrajane.</Polish>
+      </Key>
       <Key ID="STR_HR_GRG_Supplies_tooltip">
         <Original>Fuel and munitions reserves of the faction</Original>
         <Polish>Zapasy paliwa i amunicji frakcji</Polish>
