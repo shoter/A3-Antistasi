@@ -61,6 +61,8 @@ switch (_mode) do
             };
         };
 
+        ["updateSupplies"] call FUNC(mainDialog);
+
         if !([] call FUNCMAIN(isLocalAdmin)) then {
             private _adminTabButton = _display displayCtrl A3A_IDC_ADMINTABBUTTON;
             _adminTabButton ctrlEnable false;
@@ -210,9 +212,35 @@ switch (_mode) do
         Debug("MainDialog onUnload complete.");
     };
 
+    case ("updateSupplies"):
+    {
+        // Faction fuel and munitions in the title bar, after the title. Only for the commander and sub-commanders,
+        // like the faction money on the top bar. Runs on load and on every tab switch.
+        private _suppliesText = _display displayCtrl A3A_IDC_MAINDIALOGTITLEBARSUPPLIES;
+        if !([player] call FUNCMAIN(isCommandStaff)) exitWith { _suppliesText ctrlShow false };
+
+        _suppliesText ctrlSetStructuredText parseText format [
+            "<img image='%1'/> %2      <img image='%3'/> %4",
+            A3A_Icon_Refuel,
+            format [localize "STR_antistasi_dialogs_main_supplies_fuel", [server getVariable ["fuelFIA", 0]] call FUNCMAIN(suppliesFormat)],
+            A3A_Icon_Rearm,
+            format [localize "STR_antistasi_dialogs_main_supplies_ammo", [server getVariable ["ammoFIA", 0]] call FUNCMAIN(suppliesFormat)]
+        ];
+
+        // Start right after the title, whatever its length in the player's language, and end at the dialog edge
+        private _titlePos = ctrlPosition (_display displayCtrl A3A_IDC_MAINDIALOGTITLEBAR);
+        private _pos = ctrlPosition _suppliesText;
+        private _left = (_titlePos # 0) + ctrlTextWidth (_display displayCtrl A3A_IDC_MAINDIALOGTITLEBAR) + 4 * GRID_W;
+        _suppliesText ctrlSetPosition [_left, _pos # 1, ((_titlePos # 0) + (_titlePos # 2) - _left) max 0, _pos # 3];
+        _suppliesText ctrlCommit 0;
+        _suppliesText ctrlShow true;
+    };
+
     case ("switchTab"):
     {
         // Takes 1 parameter: <STRING> name of tab
+
+        ["updateSupplies"] call FUNC(mainDialog);
 
         // Get selected tab
         private _selectedTab = _params select 0;
@@ -331,6 +359,14 @@ switch (_mode) do
                 };
             };
 
+            case ("resources"):
+            {
+                // Sub tab of the Commander tab, opened by its Resources button. The server checks every change again
+                if ([player] call FUNCMAIN(isCommandStaff)) then {
+                    _selectedTabIDC = A3A_IDC_RESOURCESTAB;
+                };
+            };
+
             case ("garrisons"):
             {
                 // No permission check needed, the tab hides its commander controls itself
@@ -416,6 +452,7 @@ switch (_mode) do
             A3A_IDC_SITESTAB,
             A3A_IDC_SITEUPGRADESMAP,
             A3A_IDC_FACTORYBUILDTAB,
+            A3A_IDC_RESOURCESTAB,
             A3A_IDC_GARRISONSTAB,
             A3A_IDC_CHRONICLETAB,
             A3A_IDC_PLAYERSTATSTAB,
@@ -561,6 +598,18 @@ switch (_mode) do
                 _backButton ctrlRemoveAllEventHandlers "MouseButtonClick";
                 _backButton ctrlAddEventHandler ["MouseButtonClick", {
                     ["back"] call FUNC(factoryBuildTab);
+                }];
+                _backButton ctrlShow true;
+            };
+
+            case ("resources"):
+            {
+                ["update"] call FUNC(resourcesTab);
+                // Back to the Commander tab
+                private _backButton = _display displayCtrl A3A_IDC_MAINDIALOGBACKBUTTON;
+                _backButton ctrlRemoveAllEventHandlers "MouseButtonClick";
+                _backButton ctrlAddEventHandler ["MouseButtonClick", {
+                    ["back"] call FUNC(resourcesTab);
                 }];
                 _backButton ctrlShow true;
             };

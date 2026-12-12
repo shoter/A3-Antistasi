@@ -119,6 +119,29 @@ if (_pylonsDisabled isNotEqualTo "") then {
 [] call HR_GRG_fnc_reloadPylons;
 call HR_GRG_fnc_updateVehicleCount;
 
+//"Refuel from HQ" and "Rearm from HQ" checkboxes: the choice is kept in the profile, off until the player turns it on
+{
+    _x params ["_idc", "_varName"];
+    missionNamespace setVariable [_varName, profileNamespace getVariable [_varName, false]];
+    private _checkbox = _disp displayCtrl _idc;
+    _checkbox cbSetChecked (missionNamespace getVariable _varName);
+    _checkbox setVariable ["varName", _varName];
+    _checkbox ctrlAddEventHandler ["CheckedChanged", {
+        params ["_control", "_checked"];
+        private _varName = _control getVariable "varName";
+        missionNamespace setVariable [_varName, _checked == 1];
+        profileNamespace setVariable [_varName, _checked == 1];
+    }];
+} forEach [[HR_GRG_IDC_ServiceRefuelCheckbox, "HR_GRG_serviceRefuel"], [HR_GRG_IDC_ServiceRearmCheckbox, "HR_GRG_serviceRearm"]];
+
+//faction fuel and munitions row, refreshed once a second while the garage is open
+[] spawn {
+    while {!isNull findDisplay HR_GRG_IDD_Garage} do {
+        call HR_GRG_fnc_updateSupplies;
+        uiSleep 1;
+    };
+};
+
 
 HR_GRG_EachFrame = addMissionEventHandler ["EachFrame", {
     if (call HR_GRG_CP_closeCnd) exitWith {closeDialog 2};

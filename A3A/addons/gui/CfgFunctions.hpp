@@ -28,6 +28,7 @@ class CfgFunctions {
             class fastTravelTab {};
             class fireMissionEH {};
             class garrisonsTab {};
+            class resourcesTab {};
             class getGroupInfo {};
             class getGroupVehicle {};
             class getLocationMarkerName {};

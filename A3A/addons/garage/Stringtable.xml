@@ -623,6 +623,54 @@
         <Turkish>İptal</Turkish>
         <Chinesesimp>取消</Chinesesimp>
       </Key>
+      <Key ID="STR_HR_GRG_Supplies_fuel">
+        <Original>Fuel:</Original>
+        <Polish>Paliwo:</Polish>
+      </Key>
+      <Key ID="STR_HR_GRG_Supplies_ammo">
+        <Original>Munitions:</Original>
+        <Polish>Amunicja:</Polish>
+      </Key>
+      <Key ID="STR_HR_GRG_Service_refuel">
+        <Original>Refuel from HQ</Original>
+        <Polish>Tankuj z HQ</Polish>
+      </Key>
+      <Key ID="STR_HR_GRG_Service_rearm">
+        <Original>Rearm from HQ</Original>
+        <Polish>Uzbrajaj z HQ</Polish>
+      </Key>
+      <Key ID="STR_HR_GRG_Service_refuel_tooltip">
+        <Original>A vehicle you take out is refuelled from the faction fuel reserve, one litre per litre of its tank.</Original>
+        <Polish>Wyjmowany pojazd jest tankowany z rezerwy paliwa frakcji, litr za litr baku.</Polish>
+      </Key>
+      <Key ID="STR_HR_GRG_Service_rearm_tooltip">
+        <Original>A vehicle you take out is rearmed from the faction munitions reserve. Pylons are not rearmed.</Original>
+        <Polish>Wyjmowany pojazd jest uzbrajany z rezerwy amunicji frakcji. Pylony nie są uzbrajane.</Polish>
+      </Key>
+      <Key ID="STR_HR_GRG_Load_title">
+        <Original>Load from HQ reserves</Original>
+        <Polish>Załaduj z rezerw HQ</Polish>
+      </Key>
+      <Key ID="STR_HR_GRG_Load_fuel">
+        <Original>Fuel</Original>
+        <Polish>Paliwo</Polish>
+      </Key>
+      <Key ID="STR_HR_GRG_Load_ammo">
+        <Original>Munitions</Original>
+        <Polish>Amunicja</Polish>
+      </Key>
+      <Key ID="STR_HR_GRG_Load_tooltip">
+        <Original>Trucks are stored empty: their cargo went to the faction reserves. Set how much to load when you take this one out, up to what fits and what the reserve holds.</Original>
+        <Polish>Ciężarówki są przechowywane puste: ładunek trafił do rezerw frakcji. Ustaw, ile załadować przy wyjmowaniu, do pojemności i stanu rezerwy.</Polish>
+      </Key>
+      <Key ID="STR_HR_GRG_Feedback_addVehicle_Unloaded">
+        <Original>Unloaded into the HQ reserves: %1 L fuel, %2 munitions</Original>
+        <Polish>Rozładowano do rezerw HQ: %1 L paliwa, %2 amunicji</Polish>
+      </Key>
+      <Key ID="STR_HR_GRG_Supplies_tooltip">
+        <Original>Fuel and munitions reserves of the faction</Original>
+        <Polish>Zapasy paliwa i amunicji frakcji</Polish>
+      </Key>
       <Key ID="STR_HR_GRG_Generic_capacity">
         <Original>Available space in garage</Original>
         <German>Verfügbarer Platz in Garage</German>
@@ -1067,6 +1115,30 @@
         <Portuguese>Torre %1</Portuguese>
         <Turkish>Direk %1</Turkish>
         <Chinesesimp>挂架 %1</Chinesesimp>
+      </Key>
+      <Key ID="STR_HR_GRG_Refuel_reserveTankFull">
+        <Original>The tank is full</Original>
+      </Key>
+      <Key ID="STR_HR_GRG_Refuel_reserveEmpty">
+        <Original>Refuel from HQ: the fuel reserve is empty</Original>
+      </Key>
+      <Key ID="STR_HR_GRG_Refuel_reserveFull">
+        <Original>Refuel from HQ fills the tank for %1 L</Original>
+      </Key>
+      <Key ID="STR_HR_GRG_Refuel_reservePartial">
+        <Original>Refuel from HQ fills the tank to %1%2, the reserve is short</Original>
+      </Key>
+      <Key ID="STR_HR_GRG_SourcePanel_toolTip_Fuel_Reserve">
+        <Original>The HQ fuel reserve holds fuel. Tick Refuel from HQ to refuel vehicles you take out</Original>
+      </Key>
+      <Key ID="STR_HR_GRG_SourcePanel_toolTip_Fuel_ReserveEmpty">
+        <Original>The HQ fuel reserve is empty, vehicles you take out are not refuelled</Original>
+      </Key>
+      <Key ID="STR_HR_GRG_SourcePanel_toolTip_Ammo_Reserve">
+        <Original>The HQ munitions reserve holds munitions. Tick Rearm from HQ to rearm vehicles you take out</Original>
+      </Key>
+      <Key ID="STR_HR_GRG_SourcePanel_toolTip_Ammo_ReserveEmpty">
+        <Original>The HQ munitions reserve is empty, vehicles you take out are not rearmed</Original>
       </Key>
       <Key ID="STR_HR_GRG_Refuel_factionFuel">
         <Original>Factions has</Original>

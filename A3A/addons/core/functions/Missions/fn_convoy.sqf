@@ -365,6 +365,7 @@ if (_convoyType == "Armor") then
     else
     {
         [true, false, 400*_bonus, 10*_bonus, 10, 120, "armor"] call _fnc_applyResults;
+        [A3A_REWARD_ARMOR_CONVOY_FUEL*_bonus, 0] remoteExec ["A3A_fnc_suppliesReward",2];
     };
 };
 
@@ -492,6 +493,7 @@ if (tolower _convoyType in ["ammunition", "gunshop"]) then
             [false, false, 0, 0, 5, 60, _resultType] call _fnc_applyResults;
         } else {
             [true, false, 0, 10, 10, 60, _resultType] call _fnc_applyResults;
+            if (tolower _convoyType == "ammunition") then { [0, A3A_REWARD_AMMO_CONVOY*_bonus] remoteExec ["A3A_fnc_suppliesReward",2] };
         };
     };
 };

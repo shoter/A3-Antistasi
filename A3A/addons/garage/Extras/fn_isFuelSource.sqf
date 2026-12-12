@@ -23,6 +23,7 @@ params [ ["_vehicle", objNull, [objNull,""]] ];
 if (_vehicle isEqualType objNull) then {
     if (isNull _vehicle) exitWith {false};
     if (getFuelCargo _vehicle > 0) exitWith {true};                                     // vanilla
+    if (!isNil "A3A_fnc_fuelSourceLitres" and {([_vehicle] call A3A_fnc_fuelSourceLitres) > 0}) exitWith {true};    // Antistasi litres
     private _fuelCargo = getNumber (configOf _vehicle/"ace_refuel_fuelCargo");
     if (_vehicle getVariable ["ace_refuel_currentFuelCargo", _fuelCargo] > 0) exitWith {true};
     false;

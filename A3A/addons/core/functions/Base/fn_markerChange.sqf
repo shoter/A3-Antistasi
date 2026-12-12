@@ -63,6 +63,15 @@ if (_scripted) exitWith {
 
 // Generate counterattack if appropriate
 if (_winner == teamPlayer) then {
+	// Fuel and munitions stocks of the captured site go to the faction reserves
+	private _stocks = call {
+		if (_markerX in airportsX) exitWith { A3A_CAPTURE_SUPPLIES_AIRPORT };
+		if (_markerX in outposts) exitWith { A3A_CAPTURE_SUPPLIES_OUTPOST };
+		if (_markerX in seaports) exitWith { A3A_CAPTURE_SUPPLIES_SEAPORT };
+		if (_markerX in resourcesX or {_markerX in factories}) exitWith { A3A_CAPTURE_SUPPLIES_SITE };
+		[0, 0]
+	};
+	_stocks call A3A_fnc_suppliesReward;
 	[_markerX, _loser] spawn A3A_fnc_considerCounterattack;
 };
 

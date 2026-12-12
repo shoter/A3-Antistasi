@@ -147,6 +147,9 @@ DECLARE_SERVER_VAR(haveRadio, false);
 server setVariable ["hr",initialHr,true];
 //Initial faction money pool
 server setVariable ["resourcesFIA",initialFactionMoney,true];
+// Faction fuel (litres) and munitions reserves, changed through A3A_fnc_suppliesFIA
+server setVariable ["fuelFIA",A3A_START_FUEL,true];
+server setVariable ["ammoFIA",A3A_START_AMMO,true];
 // Time of last garbage clean. Note: serverTime may not reset to zero if server was not restarted. Therefore, it should capture the time at start of mission.
 DECLARE_SERVER_VAR(A3A_lastGarbageCleanTime, serverTime);
 // Hash map of custom non-member/AI item thresholds
@@ -539,6 +542,11 @@ ONLY_DECLARE_SERVER_VAR(A3A_siteUpgradeTruckHR);
 ONLY_DECLARE_SERVER_VAR(A3A_siteUpgradeTruckWait);
 ONLY_DECLARE_SERVER_VAR(A3A_siteUpgradeTrucks);
 ONLY_DECLARE_SERVER_VAR(A3A_siteLevels);
+ONLY_DECLARE_SERVER_VAR(A3A_resourceProductionModes);
+ONLY_DECLARE_SERVER_VAR(A3A_resourceFuelPerLevel);
+ONLY_DECLARE_SERVER_VAR(A3A_resourceAmmoPerLevel);
+ONLY_DECLARE_SERVER_VAR(A3A_resourceProduction);
+ONLY_DECLARE_SERVER_VAR(A3A_rebelCashResMult);        // set by initZones, the Resources page shows the cash output
 
 //fast ropes are hard defined here, because of old fixed offsets.
 //fastrope needs to be rewritten and then we can get get ridd of this
@@ -723,9 +731,9 @@ private _rearmHM = createHashMap;
 	} forEach _x;
 } forEach [A3A_faction_occ get "vehiclesAmmoTrucks", A3A_faction_inv get "vehiclesAmmoTrucks"];
 
-// The template number of these is only the buy price, the points are set here
-_rearmHM set [(A3A_faction_reb get "vehicleAmmoStation") # 0, A3A_REARM_POINTS_AMMO_CRATE];
-_rearmHM set [(A3A_faction_reb get "vehicleAmmoContainer") # 0, A3A_REARM_POINTS_AMMO_CONTAINER];
+// The template number of these is their price in munitions and also their rearm points: a box holds what it cost
+_rearmHM set [(A3A_faction_reb get "vehicleAmmoStation") # 0, (A3A_faction_reb get "vehicleAmmoStation") # 1];
+_rearmHM set [(A3A_faction_reb get "vehicleAmmoContainer") # 0, (A3A_faction_reb get "vehicleAmmoContainer") # 1];
 //+ (_x get "vehiclesFuelTrucks") + (_x get "vehiclesRepairTrucks")];
 _resourceVehValues set ["rearm", _rearmHM];
 

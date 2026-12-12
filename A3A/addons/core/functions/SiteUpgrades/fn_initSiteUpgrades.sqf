@@ -82,3 +82,14 @@ A3A_siteLevels = createHashMap;
 A3A_siteUpgradeTrucks = createHashMap;
 
 Info_1("Site upgrades initialised: scale %1", A3A_siteUpgradeMapScale);
+
+// Resource production: the commander sets each resource site to cash (default), fuel or munitions on the Resources
+// page of the Battle Menu. A site set to fuel or munitions adds nothing to the faction money.
+A3A_resourceProductionModes = ["cash", "fuel", "ammo"];
+// Amounts per income tick (10 minutes), index = site level 0 to 7. A new site covers about one HMG rearm or a few car
+// tanks per tick, a fully upgraded one a tank rearm every three ticks or a helicopter tank every tick.
+// Costs for scale are in script_macros.hpp
+A3A_resourceFuelPerLevel = [60, 80, 105, 140, 185, 250, 330, 420];          // litres
+A3A_resourceAmmoPerLevel = [150, 200, 260, 340, 450, 600, 800, 1000];
+A3A_resourceProduction = createHashMap;     // resource marker -> "fuel" or "ammo", missing = "cash" (broadcast, saved)
+

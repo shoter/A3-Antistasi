@@ -321,8 +321,15 @@ if  (_tab in ["other"]) then
             ["_price", 0],
             ["_buttonText", ""],
             ["_iconType", ""],
-            ["_flags", []]
+            ["_flags", []],
+            ["_currency", "money"]
         ];
+        // "3000 €", "150 L fuel" or "3000 munitions"
+        private _priceString = switch (_currency) do {
+            case "fuel": { format [localize "STR_antistasi_dialogs_buy_item_price_fuel", _price] };
+            case "ammo": { format [localize "STR_antistasi_dialogs_buy_item_price_ammo", _price] };
+            default { format ["%1 €", _price] };
+        };
         private _configClass = configFile >> "CfgVehicles" >> _className;
         if (!isClass _configClass) then { continue };
 
@@ -360,7 +367,11 @@ if  (_tab in ["other"]) then
         private _button = _display ctrlCreate ["A3A_ShortcutButton", -1, _itemControlsGroup];
         _button ctrlSetPosition [0, 25 * GRID_H, 44 * GRID_W, 12 * GRID_H];
         _button ctrlSetText _displayName;
-        _button ctrlSetTooltip format [localize "STR_antistasi_dialogs_buy_item_tooltip", _displayName, _price, "€"];
+        _button ctrlSetTooltip (if (_currency == "money") then {
+            format [localize "STR_antistasi_dialogs_buy_item_tooltip", _displayName, _price, "€"]
+        } else {
+            format [localize "STR_antistasi_dialogs_buy_item_supplies_tooltip", _displayName, _priceString]
+        });
         _button setVariable ["className", _className];
         _button setVariable ["model", _model];
         _button ctrlAddEventHandler ["ButtonClick", { closeDialog 2; [player, _this#0 getVariable "className"] call A3A_fnc_buyItem }];
@@ -419,8 +430,8 @@ if  (_tab in ["other"]) then
         };
 
         private _priceText = _display ctrlCreate ["A3A_InfoTextRight", -1, _itemControlsGroup];
-        _priceText ctrlSetPosition[23 * GRID_W, 21 * GRID_H, 20 * GRID_W, 3 * GRID_H];
-        _priceText ctrlSetText format ["%1 €",_price];
+        _priceText ctrlSetPosition[13 * GRID_W, 21 * GRID_H, 30 * GRID_W, 3 * GRID_H];
+        _priceText ctrlSetText _priceString;
         _priceText ctrlCommit 0;
 
         private _itemPic = _display ctrlCreate ["A3A_PictureStroke", -1, _itemControlsGroup];
@@ -436,7 +447,7 @@ if  (_tab in ["other"]) then
         _itemPic ctrlSetText _iconPath;
 
         if (_className in [(A3A_faction_reb get 'vehicleFuelTank')#0, (A3A_faction_reb get 'vehicleFuelDrum')#0]) then {
-            private _refuelCount = if (A3A_hasACE) then {getNumber (_configClass >> "ace_refuel_fuelCargo")} else {getNumber (_configClass >> "transportFuel")};
+            private _refuelCount = [_className] call A3A_fnc_fuelCargoCapacity;      // capped without ACE, vanilla carriers are practically endless
             _itemPic ctrlSetTooltip format [localize "STR_antistasi_dialogs_buy_vehicle_refuel_tooltip", _displayName, _refuelCount];
         };
         if (_className isEqualTo (A3A_faction_reb get 'surrenderCrate')) then {

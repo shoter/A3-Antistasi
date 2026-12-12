@@ -60,7 +60,8 @@ private _siteUpgradesButton = _display displayCtrl A3A_IDC_SITEUPGRADESCMDBUTTON
 private _factoryBuildButton = _display displayCtrl A3A_IDC_FACTORYBUILDCMDBUTTON;
 private _squadComposerButton = _display displayCtrl A3A_IDC_SQUADCOMPOSERBUTTON;
 private _missionAreaControlsGroup = _display displayCtrl A3A_IDC_MISSIONAREACONTROLSGROUP;
-private _baseButtons = [_airSupportButton,_garbageCleanButton,_arsenalLimitsButton,_customizeLoadoutsButton,_recruitSquadButton,_requestMissionButton,_garrisonButton,_persistentSaveButton,_HCSquadsButton,_commanderButtonsGroup];
+private _resourcesButton = _display displayCtrl A3A_IDC_RESOURCESCMDBUTTON;
+private _baseButtons = [_airSupportButton,_garbageCleanButton,_arsenalLimitsButton,_customizeLoadoutsButton,_recruitSquadButton,_requestMissionButton,_garrisonButton,_persistentSaveButton,_HCSquadsButton,_commanderButtonsGroup,_resourcesButton];
 
 switch (_mode) do
 {
@@ -89,13 +90,18 @@ switch (_mode) do
 
         // Sub-commanders only get their high command squads, squad recruiting and the squad composer, the rest of the tab is the commander's
         private _isBoss = player isEqualTo theBoss;
-        {_x ctrlShow _isBoss} forEach [_airSupportButton,_garbageCleanButton,_arsenalLimitsButton,_customizeLoadoutsButton,_requestMissionButton,_garrisonButton,_persistentSaveButton,_deployFlagButton,_subCommandersButton,_missionAreaButton,_siteUpgradesButton,_factoryBuildButton];
+        {_x ctrlShow _isBoss} forEach [_airSupportButton,_garbageCleanButton,_arsenalLimitsButton,_customizeLoadoutsButton,_requestMissionButton,_garrisonButton,_persistentSaveButton,_deployFlagButton,_subCommandersButton,_missionAreaButton,_siteUpgradesButton,_factoryBuildButton,_resourcesButton];
         // Commander: recruit squad in row 2, squad composer below it in row 3 (see CommanderButtonsGroup).
         // Sub-commander: both move into the first row of the then empty button group, side by side
         _recruitSquadButton ctrlSetPosition [2 * GRID_W, ([0, 10] select _isBoss) * GRID_H];
         _recruitSquadButton ctrlCommit 0;
         _squadComposerButton ctrlSetPosition [([28, 2] select _isBoss) * GRID_W, ([0, 20] select _isBoss) * GRID_H];
         _squadComposerButton ctrlCommit 0;
+
+        // Resources opens once the faction holds its first resource site
+        private _hasResource = resourcesX findIf { sidesX getVariable [_x, sideUnknown] == teamPlayer } != -1;
+        _resourcesButton ctrlEnable _hasResource;
+        _resourcesButton ctrlSetTooltip localize (["STR_antistasi_dialogs_main_resources_locked_tooltip", "STR_antistasi_dialogs_main_resources_tooltip"] select _hasResource);
 
         // The rally flag can only be planted on foot, by a commander in control of their own unit
         private _canDeployFlag = vehicle player == player && {!A3A_petrosMoving} && {player == player getVariable ["owner", player]};

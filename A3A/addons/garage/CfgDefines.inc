@@ -79,6 +79,16 @@
 #define HR_GRG_IDC_ExtrasText 170017
 #define HR_GRG_IDC_KeyBindHint 170018
 #define HR_GRG_IDC_CapacityCount 170019
+#define HR_GRG_IDC_SuppliesText 170020
+#define HR_GRG_IDC_ServiceRefuelCheckbox 170021
+#define HR_GRG_IDC_ServiceRearmCheckbox 170022
+#define HR_GRG_IDC_LoadGroup 170023
+#define HR_GRG_IDC_LoadFuelLabel 170024
+#define HR_GRG_IDC_LoadFuelSlider 170025
+#define HR_GRG_IDC_LoadFuelValue 170026
+#define HR_GRG_IDC_LoadAmmoLabel 170027
+#define HR_GRG_IDC_LoadAmmoSlider 170028
+#define HR_GRG_IDC_LoadAmmoValue 170029
 
 //icons
 #define CheckOutIcon "\a3\ui_f\data\Map\Diary\Icons\diaryLocateTask_ca.paa"

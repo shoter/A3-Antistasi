@@ -31,6 +31,14 @@ if (_fuelStats isEqualType 0) exitWith {_vehicle setFuel _fuelStats};
 _fuelStats params [["_fuel",1, [0]], ["_fuelCargo",-1,[0]], "_aceFuel"];
 _vehicle setFuel _fuel;
 _vehicle setFuelCargo _fuelCargo;
+// Antistasi: without ACE the fuel cargo is tracked in litres and the vanilla one stays off, it refuels for free
+if (!isNil "A3A_fnc_fuelCargoCapacity" and {!(missionNamespace getVariable ["A3A_hasACE", false])}) then {
+    private _capacity = [_vehicle] call A3A_fnc_fuelCargoCapacity;
+    if (_capacity > 0) then {
+        _vehicle setVariable ["A3A_fuelCargo", ((_fuelCargo max 0) min 1) * _capacity, true];
+        _vehicle setFuelCargo 0;
+    };
+};
 if (!isNil "_aceFuel" and !isNil "ace_refuel_fnc_setFuel") then {
     [_vehicle, _aceFuel] call ace_refuel_fnc_setFuel;
 };

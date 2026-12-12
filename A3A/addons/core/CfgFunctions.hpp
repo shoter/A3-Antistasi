@@ -100,7 +100,10 @@ class CfgFunctions
             class fillLootCrate {};
             class generateRebelGear {};
             class getRadio {};
+            class fuelCargoCapacity {};
+            class fuelSourceLitres {};
             class getResourceCargo {};
+            class serviceSupplySource {};
             class hasARadio {};
             class itemConfig {};
             class itemConfigMass {};
@@ -208,6 +211,14 @@ class CfgFunctions
             class resourceCheckSkipTime {};
             class resourcesFIA {};
             class returnMuzzle {};
+            class garageLoadCargo {};
+            class garageServiceVehicle {};
+            class garageUnloadCargo {};
+            class hqRestoreVehicles {};
+            class emptyCarrierCargo {};
+            class suppliesFIA {};
+            class suppliesReward {};
+            class suppliesFormat {};
             class revealToPlayer {};
             class scheduler {};
             class sellVehicle {};
@@ -576,6 +587,10 @@ class CfgFunctions
             class siteName {};
             class siteType {};
             class siteUpgradeIncome {};
+            class resourceOutput {};
+            class resourceProduction {};
+            class resourceProductionSet {};
+            class resourceProductionTick {};
             class siteUpgradeTickBonuses {};
             class factoryBuildable {};
             class factoryBuildRefusal {};
@@ -1058,6 +1073,7 @@ class CfgFunctions
             file = QPATHTOFOLDER(functions\UtilityItems);
             class attachedObjects {};
             class buyItem {};
+            class utilityItemCurrency {};
             class carryItem {};
             class dropItem {};
             class initObject {};

@@ -234,6 +234,18 @@
         <Turkish>Eşyayı Satın Al</Turkish>
         <Chinesesimp>购买物品</Chinesesimp>
       </Key>
+      <Key ID="STR_antistasi_dialogs_buy_item_price_fuel">
+        <Original>%1 L fuel</Original>
+        <Polish>%1 L paliwa</Polish>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_buy_item_price_ammo">
+        <Original>%1 munitions</Original>
+        <Polish>%1 amunicji</Polish>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_buy_item_supplies_tooltip">
+        <Original>Buy %1 for %2 from the faction reserve</Original>
+        <Polish>Kup %1 za %2 z rezerw frakcji</Polish>
+      </Key>
       <Key ID="STR_antistasi_dialogs_buy_item_tooltip">
         <Original>Buy %1 for %2 %3</Original>
         <German>Kaufe %1 für %2 %3</German>
@@ -2342,6 +2354,90 @@
         <Original>Designate players who recruit their own high command squads and spend faction funds on junkyard vehicles and utility items.</Original>
         <Polish>Wyznacz graczy, którzy rekrutują własne oddziały wysokiego dowodzenia i wydają fundusze frakcji na pojazdy ze złomowiska i przedmioty użytkowe.</Polish>
       </Key>
+      <Key ID="STR_antistasi_dialogs_main_resources_button">
+        <Original>Resources</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_resources_tooltip">
+        <Original>Choose what each resource site produces: cash, fuel or munitions.</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_resources_locked_tooltip">
+        <Original>Capture a resource site first.</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_resources_title">
+        <Original>Resource production</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_resources_help">
+        <Original>Each resource site the faction holds makes one product every income tick (10 minutes). Cash is the default and goes into the faction income. A site set to fuel or munitions adds no cash. Changing a site is free and counts from the next tick. Fuel and munitions amounts are placeholders.</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_resources_site_label">
+        <Original>Resource site</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_resources_output_label">
+        <Original>Makes per tick</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_resources_produce_label">
+        <Original>Produce</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_resources_mode_cash">
+        <Original>Cash</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_resources_mode_fuel">
+        <Original>Fuel</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_resources_mode_ammo">
+        <Original>Munitions</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_resources_output_cash">
+        <Original>Cash +%1</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_resources_output_fuel">
+        <Original>Fuel +%1 L</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_resources_output_ammo">
+        <Original>Munitions +%1</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_resources_destroyed">
+        <Original>Destroyed, makes nothing</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_resources_current_tooltip">
+        <Original>This is what the site produces now.</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_resources_switch_tooltip">
+        <Original>Switch %1 to: %2 per tick.</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_resources_empty">
+        <Original>The faction holds no resource site.</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_resources_totals">
+        <Original>&lt;t size='0.9'&gt;All sites per tick:   Cash +%1   |   Fuel +%2 L   |   Munitions +%3&lt;/t&gt;</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_resources_table_title">
+        <Original>Output of one site per tick, by level (cash before the factory and seaport bonus)</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_resources_table_level">
+        <Original>Level</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_resources_table_cash">
+        <Original>Cash</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_resources_table_fuel">
+        <Original>Fuel (L)</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_resources_table_ammo">
+        <Original>Munitions</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_supplies_fuel">
+        <Original>Fuel: %1 L</Original>
+        <Polish>Paliwo: %1 L</Polish>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_supplies_ammo">
+        <Original>Munitions: %1</Original>
+        <Polish>Amunicja: %1</Polish>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_supplies_tooltip">
+        <Original>Fuel (in litres) and munitions reserves of the faction.</Original>
+        <Polish>Zapasy paliwa (w litrach) i amunicji frakcji.</Polish>
+      </Key>
       <Key ID="STR_antistasi_dialogs_main_mission_area_button">
         <Original>Mission Area</Original>
         <Polish>Obszar misji</Polish>
@@ -3357,6 +3453,24 @@
       </Key>
       <Key ID="STR_antistasi_dialogs_main_admin_cheat_junkyard_button">
         <Original>Finish repairs</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_admin_cheat_fuel_label">
+        <Original>Fuel reserve (0 - 10 000 000 L)</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_admin_cheat_fuel_button">
+        <Original>Set fuel</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_admin_cheat_ammo_label">
+        <Original>Munitions reserve (0 - 10 000 000)</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_admin_cheat_ammo_button">
+        <Original>Set munitions</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_admin_cheat_fuel_done">
+        <Original>Fuel reserve set to %1 L.</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_admin_cheat_ammo_done">
+        <Original>Munitions reserve set to %1.</Original>
       </Key>
       <Key ID="STR_antistasi_dialogs_main_admin_cheat_money_done">
         <Original>Faction money set to %1 €.</Original>
@@ -7095,6 +7209,34 @@
         <Original>Service Vehicle</Original>
         <Czech>Servisovat Vozidlo</Czech>
         <Spanish>Vehículo de servicio</Spanish>
+      </Key>
+      <Key ID="STR_antistasi_vehService_applyMunitions">
+        <Original>APPLY (%1 MUNITIONS)</Original>
+        <Polish>ZASTOSUJ (%1 AMUNICJI)</Polish>
+      </Key>
+      <Key ID="STR_antistasi_vehService_sourceHQRearm">
+        <Original>HQ reserve (%1 munitions)</Original>
+        <Polish>Rezerwa HQ (%1 amunicji)</Polish>
+      </Key>
+      <Key ID="STR_antistasi_vehService_sourceHQRefuel">
+        <Original>HQ reserve (%1 L fuel)</Original>
+        <Polish>Rezerwa HQ (%1 L paliwa)</Polish>
+      </Key>
+      <Key ID="STR_antistasi_vehService_noReserveRearm">
+        <Original>The HQ reserve only has %1 munitions left</Original>
+        <Polish>W rezerwie HQ zostało tylko %1 amunicji</Polish>
+      </Key>
+      <Key ID="STR_antistasi_vehService_noReserveRefuel">
+        <Original>The HQ reserve only has %1 liters of fuel left</Original>
+        <Polish>W rezerwie HQ zostało tylko %1 litrów paliwa</Polish>
+      </Key>
+      <Key ID="STR_antistasi_vehService_noTank">
+        <Original>This vehicle has no fuel tank</Original>
+        <Polish>Ten pojazd nie ma zbiornika paliwa</Polish>
+      </Key>
+      <Key ID="STR_antistasi_vehService_fuelRow">
+        <Original>Fuel (tank %1 L)</Original>
+        <Polish>Paliwo (bak %1 L)</Polish>
       </Key>
       <Key ID="STR_antistasi_vehService_applyPoints">
         <Original>APPLY (%1 POINTS)</Original>

@@ -27,5 +27,8 @@ if(A3A_hasACE) then {
     private _currentFuelCargo = [_vehicle] call ace_refuel_fnc_getFuel;
     (_currentFuelCargo / _vehicleMaxFuel);
 } else {
-    getFuelCargo _vehicle;
+    // Litres are tracked in A3A_fuelCargo, the vanilla fuel cargo is switched off
+    private _capacity = [_vehicle] call A3A_fnc_fuelCargoCapacity;
+    if (_capacity <= 0) exitWith {0};
+    (([_vehicle] call A3A_fnc_fuelSourceLitres) max 0) / _capacity;
 };

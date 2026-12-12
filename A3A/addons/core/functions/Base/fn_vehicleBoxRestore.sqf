@@ -82,12 +82,10 @@ if (HR_GRG_hasRepairSource) then {
     } forEach _hqVehicles;
 };
 
-if (HR_GRG_hasFuelSource) then {
-    {
-        [_x] remoteExecCall ["HR_GRG_fnc_refuelVehicleFromSources", 2];
-        sleep 0.5; // delay to reduce broadcast spam
-    } forEach _hqVehicles;
-};
+// Refuel and rearm from the faction fuel and munitions reserves, as far as they reach. The server sends a second
+// hint with what it cost. Fuel trucks stored in the garage are no longer drained here
+private _reserveService = (server getVariable ["fuelFIA", 0]) > 0 or {(server getVariable ["ammoFIA", 0]) > 0};
+if (_reserveService) then { [_hqVehicles, player] remoteExec ["A3A_fnc_hqRestoreVehicles", 2] };
 
 private _additiveTexts = [localize "STR_A3A_base_vehicleBoxRestore_noreported"]; 
  
@@ -97,8 +95,8 @@ if (HR_GRG_hasRepairSource) then {
 /*if (HR_GRG_hasAmmoSource) then { 
 	_additiveTexts pushBack (localize "STR_A3A_base_vehicleBoxRestore_rearmed"); 
 };*/ 
-if (HR_GRG_hasFuelSource) then { 
-	_additiveTexts pushBack (localize "STR_A3A_base_vehicleBoxRestore_refueled"); 
+if (_reserveService) then { 
+	_additiveTexts pushBack (localize "STR_A3A_base_vehicleBoxRestore_fromReserves"); 
 }; 
  
 private _finalAdditiveString = _additiveTexts joinString ""; 

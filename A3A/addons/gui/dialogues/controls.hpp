@@ -1146,6 +1146,15 @@ class A3A_DefaultControlsGroup : A3A_ControlsGroupNoScrollbars
     h = DIALOG_H * GRID_H;
 };
 
+// Radio button: of a set of these the disabled one is the active choice, drawn highlighted instead of dimmed.
+// Created by scripts with ctrlCreate (fn_resourcesTab)
+class A3A_ButtonRadio : A3A_Button
+{
+    sizeEx = GUI_TEXT_SIZE_SMALL;
+    colorDisabled[] = A3A_COLOR_BUTTON_TEXT;
+    colorBackgroundDisabled[] = A3A_COLOR_BUTTON_ACTIVE;
+};
+
 class A3A_Text_Small : A3A_text
 {
     sizeEx = GUI_TEXT_SIZE_SMALL;

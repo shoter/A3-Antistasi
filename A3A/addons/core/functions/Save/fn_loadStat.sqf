@@ -37,7 +37,7 @@ private _specialVarLoads = [
     "bombRuns","wurzelGarrison","aggressionOccupants", "aggressionInvaders", "enemyResources", "HQKnowledge",
     "testingTimerIsActive", "version", "HR_Garage", "A3A_fuelAmountleftArray", "arsenalLimits", "rebelLoadouts",
     "minorSites", "newGarrison", "radioKeys", "cityData", "deployedFlag", "junkyard", "cityInvest", "townKits", "townTrucks", "rewardShares", "campaignLog", "subCommanders", "missionArea", "customSquads",
-    "siteUpgrades", "siteKits", "factoryBuilds"
+    "siteUpgrades", "siteKits", "factoryBuilds", "fuelFIA", "ammoFIA", "resourceProduction"
 ];
 
 private _varName = _this select 0;
@@ -160,6 +160,18 @@ if (_varName in _specialVarLoads) then {
         forceWeatherChange
     };
     if (_varName == 'resourcesFIA') then {server setVariable ["resourcesFIA",_varValue,true]};
+    // Faction fuel and munitions. Saves from before these existed have neither and keep the new-campaign default
+    if (_varName == 'fuelFIA') then {server setVariable ["fuelFIA",_varValue,true]};
+    if (_varName == 'ammoFIA') then {server setVariable ["ammoFIA",_varValue,true]};
+    // What each resource site produces. Markers the map no longer has and unknown modes are skipped, those sites make cash
+    if (_varName == 'resourceProduction') then {
+        _varValue params [["_version", 0, [0]], ["_pairs", [], [[]]]];
+        {
+            _x params [["_marker", "", [""]], ["_mode", "", [""]]];
+            if (_marker in resourcesX and {_mode in ["fuel", "ammo"]}) then { A3A_resourceProduction set [_marker, _mode] };
+        } forEach _pairs;
+        publicVariable "A3A_resourceProduction";
+    };
     if (_varName == 'destroyedSites') then {destroyedSites = +_varValue; publicVariable "destroyedSites"};
     if (_varName == 'skillFIA') then {
         skillFIA = _varValue; publicVariable "skillFIA";

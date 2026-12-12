@@ -407,6 +407,32 @@ class HR_GRG_RscComboBlckBG : HR_GRG_RscCombo
     colorBackground[] = {0,0,0,1};
 };
 
+class HR_GRG_RscXSlider
+{
+    idc = -1;
+    type = CT_XSLIDER;
+    style = SL_HORZ;
+    deletable = 1;
+    shadow = 0;
+    x = 0;
+    y = 0;
+    w = 0;
+    h = 0;
+    color[] = {1,1,1,0.8};
+    colorActive[] = {1,1,1,1};
+    colorDisabled[] = {1,1,1,0.25};
+    sliderRange[] = {0,1};
+    sliderPosition = 0;
+    lineSize = 0.1;
+    arrowEmpty = "\a3\3DEN\Data\Controls\CtrlXSlider\arrowEmpty_ca.paa";
+    arrowFull = "\a3\3DEN\Data\Controls\CtrlXSlider\arrowFull_ca.paa";
+    border = "\a3\3DEN\Data\Controls\CtrlXSlider\border_ca.paa";
+    thumb = "\a3\3DEN\Data\Controls\CtrlXSlider\thumb_ca.paa";
+    tooltipColorText[] = {1,1,1,1};
+    tooltipColorBox[] = {1,1,1,1};
+    tooltipColorShade[] = {0,0,0,0.65};
+};
+
 class HR_GRG_RscCheckBox
 {
     idc = -1;
