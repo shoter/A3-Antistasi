@@ -75,6 +75,8 @@ if (!isNull A3A_deployedFlag) then {
 ["siteUpgrades", _siteUpgradesSave] call A3A_fnc_setStatVariable;
 ["siteKits", _siteKitsSave] call A3A_fnc_setStatVariable;
 ["factoryBuilds", _factoryBuildsSave] call A3A_fnc_setStatVariable;
+// What each resource site produces: [version, [[marker, "fuel" or "ammo"], ...]], cash sites are not listed
+["resourceProduction", [1, A3A_resourceProduction toArray false]] call A3A_fnc_setStatVariable;
 ["campaignLog", A3A_campaignLog] call A3A_fnc_setStatVariable;
 ["weather",[fogParams,rain]] call A3A_fnc_setStatVariable;
 ["arsenalLimits", A3A_arsenalLimits] call A3A_fnc_setStatVariable;

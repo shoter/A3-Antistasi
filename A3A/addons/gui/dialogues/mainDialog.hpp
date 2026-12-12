@@ -1781,7 +1781,22 @@ class A3A_MainDialog : A3A_TabbedDialog
                     x = 10 * GRID_W;
                     y = 8 * GRID_H;
                     w = 50 * GRID_W;
-                    h = 14 * GRID_H;
+                    h = 8 * GRID_H;
+                };
+
+                // Opens the Resources subtab (ResourcesTab). Between the HC squads button (y 8 to 16) and
+                // CommanderButtonsGroup (from y 24). One of the _baseButtons of fn_commanderTab, whose update mode hides
+                // it for sub-commanders and disables it until the faction holds a resource site.
+                class ResourcesButton : A3A_Button
+                {
+                    idc = A3A_IDC_RESOURCESCMDBUTTON;
+                    text = $STR_antistasi_dialogs_main_resources_button;
+                    tooltip = $STR_antistasi_dialogs_main_resources_tooltip;
+                    onButtonClick = "[""switchTab"", [""resources""]] call A3A_GUI_fnc_mainDialog;";
+                    x = 10 * GRID_W;
+                    y = 17 * GRID_H;
+                    w = 50 * GRID_W;
+                    h = 6 * GRID_H;
                 };
 
                 // Commander actions: two columns (x = 2 and 28) of seven rows, 8 high on a 10 pitch (y = 0, 10, ..., 60).
@@ -5238,6 +5253,132 @@ class A3A_MainDialog : A3A_TabbedDialog
                             h = 8 * GRID_H;
                         };
                     };
+                };
+            };
+        };
+
+        // Resources subtab of the Commander tab (Resources button, Back returns to the Commander tab).
+        // One view: A3A_GUI_fnc_resourcesTab "update" fills ResourcesRowsGroup with a row per rebel resource site and
+        // ResourcesTableGroup with the output per level, after A3A_GUI_fnc_mainDialog "switchTab" has shown this group.
+        class ResourcesTab : A3A_DefaultControlsGroup
+        {
+            idc = A3A_IDC_RESOURCESTAB;
+            show = false;
+
+            class Controls
+            {
+                class ResourcesTitle : A3A_SectionLabelLeft
+                {
+                    text = $STR_antistasi_dialogs_main_resources_title;
+                    x = 8 * GRID_W;
+                    y = 3 * GRID_H;
+                    w = 144 * GRID_W;
+                    h = 5 * GRID_H;
+                };
+
+                class ResourcesHelp : A3A_StructuredText
+                {
+                    text = $STR_antistasi_dialogs_main_resources_help;
+                    x = 8 * GRID_W;
+                    y = 9 * GRID_H;
+                    w = 144 * GRID_W;
+                    h = 8 * GRID_H;
+                };
+
+                // Column captions over the rows fn_resourcesTab "update" creates (rows group x + row offsets)
+                class ResourcesNameCaption : A3A_Text_Small
+                {
+                    text = $STR_antistasi_dialogs_main_resources_site_label;
+                    x = 9 * GRID_W;
+                    y = 18 * GRID_H;
+                    w = 44 * GRID_W;
+                    h = 4 * GRID_H;
+                };
+
+                class ResourcesLevelCaption : ResourcesNameCaption
+                {
+                    text = $STR_antistasi_dialogs_main_factory_build_level_label;
+                    x = 54 * GRID_W;
+                    w = 12 * GRID_W;
+                };
+
+                class ResourcesOutputCaption : ResourcesNameCaption
+                {
+                    text = $STR_antistasi_dialogs_main_resources_output_label;
+                    x = 66 * GRID_W;
+                    w = 29 * GRID_W;
+                };
+
+                class ResourcesProduceCaption : ResourcesNameCaption
+                {
+                    text = $STR_antistasi_dialogs_main_resources_produce_label;
+                    x = 96 * GRID_W;
+                    w = 50 * GRID_W;
+                };
+
+                // Same rectangle as ResourcesEmpty on purpose: "update" shows this one when the faction holds at least
+                // one resource site, ResourcesEmpty otherwise. Four rows fit, more scroll
+                class ResourcesRowsGroup : A3A_ControlsGroupNoHScrollbars
+                {
+                    idc = A3A_IDC_RESOURCESROWSGROUP;
+                    x = 8 * GRID_W;
+                    y = 23 * GRID_H;
+                    w = 144 * GRID_W;
+                    h = 39 * GRID_H;
+
+                    class Controls {};
+                };
+
+                // Same rectangle as ResourcesRowsGroup, see there
+                class ResourcesEmpty : A3A_StructuredText
+                {
+                    idc = A3A_IDC_RESOURCESEMPTY;
+                    text = "";
+                    x = 8 * GRID_W;
+                    y = 23 * GRID_H;
+                    w = 144 * GRID_W;
+                    h = 39 * GRID_H;
+                };
+
+                // What all listed sites make in one income tick, written by "update"
+                class ResourcesTotals : A3A_StructuredText
+                {
+                    idc = A3A_IDC_RESOURCESTOTALS;
+                    text = "";
+                    colorBackground[] = A3A_COLOR_BACKGROUND;
+                    x = 8 * GRID_W;
+                    y = 64 * GRID_H;
+                    w = 144 * GRID_W;
+                    h = 5 * GRID_H;
+                };
+
+                class ResourcesTableLabel : A3A_SectionLabelLeft
+                {
+                    text = $STR_antistasi_dialogs_main_resources_table_title;
+                    x = 8 * GRID_W;
+                    y = 71 * GRID_H;
+                    w = 144 * GRID_W;
+                    h = 4 * GRID_H;
+                };
+
+                class ResourcesTableBackground : A3A_Background
+                {
+                    x = 8 * GRID_W;
+                    y = 76 * GRID_H;
+                    w = 144 * GRID_W;
+                    h = 14 * GRID_H;
+                };
+
+                // Output per level: "update" creates four lines of cells (level, cash, fuel, munitions), 3.4 apart
+                class ResourcesTableGroup : A3A_ControlsGroupNoScrollbars
+                {
+                    idc = A3A_IDC_RESOURCESTABLEGROUP;
+                    x = 8 * GRID_W;
+                    y = 76 * GRID_H;
+                    w = 144 * GRID_W;
+                    h = 14 * GRID_H;
+
+                    class Controls {};
                 };
             };
         };

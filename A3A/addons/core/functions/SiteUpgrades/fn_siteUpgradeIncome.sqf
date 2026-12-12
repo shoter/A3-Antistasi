@@ -2,6 +2,7 @@
 Maintainer: Shoter
     Income parts of resources, factories and seaports for one income tick, with their upgrade levels.
     Every rebel-held, not destroyed site adds its base contribution times (1 + 0.1 x level).
+    A resource set to produce fuel or munitions adds no money, also not to the level 0 sum.
     A factory that is building a vehicle adds nothing: the lost income is the price of the vehicle.
     The level 0 sums are returned too, so the income tick can report what the levels added.
     HR: Local workers give A3A_siteUpgradeResHRPool / (number of resources) per resource at level 3 or more,
@@ -49,7 +50,8 @@ private _fnc_sum = {
     [_withLevels, _base];
 };
 
-([resourcesX, A3A_rebelCashResMult] call _fnc_sum) params ["_resMoney", "_baseRes"];
+// Resources set to fuel or munitions add no money (A3A_fnc_resourceProductionTick pays those)
+([resourcesX select { [_x] call A3A_fnc_resourceProduction == "cash" }, A3A_rebelCashResMult] call _fnc_sum) params ["_resMoney", "_baseRes"];
 ([factories select { !(_x in A3A_factoryBuilds) }, A3A_rebelCashFactMult] call _fnc_sum) params ["_factMult", "_baseFact"];
 ([seaports, A3A_rebelCashSeaportMult] call _fnc_sum) params ["_seaMult", "_baseSea"];
 

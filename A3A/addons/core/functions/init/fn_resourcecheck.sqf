@@ -92,8 +92,10 @@ while {true} do
 	[] call A3A_fnc_factoryBuildTick;
 	// Company town support and Smugglers magazines, before the unlock check so smuggled magazines can unlock
 	private _smuggled = [] call A3A_fnc_siteUpgradeTickBonuses;
+	// Resources set to fuel or munitions fill the faction reserves
+	([] call A3A_fnc_resourceProductionTick) params ["_fuelAdd", "_ammoAdd"];
 	private _textArsenal = [] call A3A_fnc_arsenalManage;
-	private _textX = [_hrAdd, _resAdd, _upgradeRes, _upgradeHR, _taxCollected, _showTax, _textArsenal, _smuggled] call A3A_fnc_incomeReportText;
+	private _textX = [_hrAdd, _resAdd, _upgradeRes, _upgradeHR, _taxCollected, _showTax, _textArsenal, _smuggled, _fuelAdd, _ammoAdd] call A3A_fnc_incomeReportText;
 	[petros, "taxRep", _textX] remoteExec ["A3A_fnc_commsMP", [teamPlayer, civilian]];
 
 	[] call A3A_fnc_generateRebelGear;

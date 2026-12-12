@@ -186,6 +186,7 @@ if (isServer) then {
 	["siteUpgrades"] call A3A_fnc_getStatVariable;
 	["siteKits"] call A3A_fnc_getStatVariable;
 	["factoryBuilds"] call A3A_fnc_getStatVariable;
+	["resourceProduction"] call A3A_fnc_getStatVariable;
 	["rewardShares"] call A3A_fnc_getStatVariable;
 	["subCommanders"] call A3A_fnc_getStatVariable;
 	["missionArea"] call A3A_fnc_getStatVariable;

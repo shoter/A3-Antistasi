@@ -576,6 +576,10 @@ class CfgFunctions
             class siteName {};
             class siteType {};
             class siteUpgradeIncome {};
+            class resourceOutput {};
+            class resourceProduction {};
+            class resourceProductionSet {};
+            class resourceProductionTick {};
             class siteUpgradeTickBonuses {};
             class factoryBuildable {};
             class factoryBuildRefusal {};

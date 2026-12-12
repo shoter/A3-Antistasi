@@ -13,6 +13,8 @@ Arguments:
     <BOOL> Whether the reward tax line is shown even when nothing was collected
     <STRING> Names of newly unlocked arsenal items, "" when nothing was unlocked
     <SCALAR> Magazines the Smugglers of upgraded seaports added (0 hides the line) [DEFAULT = 0]
+    <SCALAR> Fuel in litres the resource sites added (the line shows when fuel or munitions were added) [DEFAULT = 0]
+    <SCALAR> Munitions the resource sites added [DEFAULT = 0]
 
 Return Value:
     <STRING> Structured text for A3A_fnc_commsMP "taxRep"
@@ -34,7 +36,9 @@ params [
     ["_taxCollected", 0, [0]],
     ["_showTax", false, [false]],
     ["_textArsenal", "", [""]],
-    ["_smuggled", 0, [0]]
+    ["_smuggled", 0, [0]],
+    ["_fuelAdd", 0, [0]],
+    ["_ammoAdd", 0, [0]]
 ];
 
 private _textX = "<t size='0.6' color='#C1C0BB'>" + format [localize "STR_A3A_fn_init_resourceCheck_income", _hrAdd toFixed 1, ceil _resAdd];
@@ -46,6 +50,9 @@ if (_taxCollected > 0 or _showTax) then {
 };
 if (_smuggled > 0) then {
     _textX = _textX + "<br/>" + format [localize "STR_A3A_fn_siteUpgrades_smugglers", _smuggled];
+};
+if (_fuelAdd > 0 or _ammoAdd > 0) then {
+    _textX = _textX + "<br/>" + format [localize "STR_A3A_fn_resourceProduction_report", [_fuelAdd] call A3A_fnc_suppliesFormat, [_ammoAdd] call A3A_fnc_suppliesFormat];
 };
 if (_textArsenal != "") then {
     _textX = _textX + "<br/>" + localize "STR_A3A_fn_init_resourceCheck_arsenal" + "<br/><br/>" + _textArsenal;

@@ -542,6 +542,11 @@ ONLY_DECLARE_SERVER_VAR(A3A_siteUpgradeTruckHR);
 ONLY_DECLARE_SERVER_VAR(A3A_siteUpgradeTruckWait);
 ONLY_DECLARE_SERVER_VAR(A3A_siteUpgradeTrucks);
 ONLY_DECLARE_SERVER_VAR(A3A_siteLevels);
+ONLY_DECLARE_SERVER_VAR(A3A_resourceProductionModes);
+ONLY_DECLARE_SERVER_VAR(A3A_resourceFuelPerLevel);
+ONLY_DECLARE_SERVER_VAR(A3A_resourceAmmoPerLevel);
+ONLY_DECLARE_SERVER_VAR(A3A_resourceProduction);
+ONLY_DECLARE_SERVER_VAR(A3A_rebelCashResMult);        // set by initZones, the Resources page shows the cash output
 
 //fast ropes are hard defined here, because of old fixed offsets.
 //fastrope needs to be rewritten and then we can get get ridd of this

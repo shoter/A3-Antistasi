@@ -41,7 +41,7 @@ private _varsToDelete = ["json", "countCA", "gameMode", "difficultyX", "bombRuns
 	"savedPlayers", "testingTimerIsActive", "HR_Garage", "A3A_fuelAmountleftArray", "HQKnowledge", "enemyResources",
 	"version", "name", "saveTime", "ended", "factions", "addonVics", "DLC", "arsenalLimits", "rebelLoadouts",
 	"minorSites", "newGarrison", "radioKeys", "cityData", "deployedFlag", "junkyard", "cityInvest", "townKits", "townTrucks", "rewardShares", "playerStats", "subCommanders", "missionBoard", "missionArea", "customSquads",
-	"campaignLog", "siteUpgrades", "siteKits", "factoryBuilds", "fuelFIA", "ammoFIA"];
+	"campaignLog", "siteUpgrades", "siteKits", "factoryBuilds", "fuelFIA", "ammoFIA", "resourceProduction"];
 
 // Delete all server data for specified campaign
 {

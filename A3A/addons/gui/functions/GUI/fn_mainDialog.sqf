@@ -359,6 +359,14 @@ switch (_mode) do
                 };
             };
 
+            case ("resources"):
+            {
+                // Sub tab of the Commander tab, opened by its Resources button. The server checks every change again
+                if ([player] call FUNCMAIN(isCommandStaff)) then {
+                    _selectedTabIDC = A3A_IDC_RESOURCESTAB;
+                };
+            };
+
             case ("garrisons"):
             {
                 // No permission check needed, the tab hides its commander controls itself
@@ -444,6 +452,7 @@ switch (_mode) do
             A3A_IDC_SITESTAB,
             A3A_IDC_SITEUPGRADESMAP,
             A3A_IDC_FACTORYBUILDTAB,
+            A3A_IDC_RESOURCESTAB,
             A3A_IDC_GARRISONSTAB,
             A3A_IDC_CHRONICLETAB,
             A3A_IDC_PLAYERSTATSTAB,
@@ -589,6 +598,18 @@ switch (_mode) do
                 _backButton ctrlRemoveAllEventHandlers "MouseButtonClick";
                 _backButton ctrlAddEventHandler ["MouseButtonClick", {
                     ["back"] call FUNC(factoryBuildTab);
+                }];
+                _backButton ctrlShow true;
+            };
+
+            case ("resources"):
+            {
+                ["update"] call FUNC(resourcesTab);
+                // Back to the Commander tab
+                private _backButton = _display displayCtrl A3A_IDC_MAINDIALOGBACKBUTTON;
+                _backButton ctrlRemoveAllEventHandlers "MouseButtonClick";
+                _backButton ctrlAddEventHandler ["MouseButtonClick", {
+                    ["back"] call FUNC(resourcesTab);
                 }];
                 _backButton ctrlShow true;
             };

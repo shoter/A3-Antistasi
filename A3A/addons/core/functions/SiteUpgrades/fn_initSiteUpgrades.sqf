@@ -82,3 +82,12 @@ A3A_siteLevels = createHashMap;
 A3A_siteUpgradeTrucks = createHashMap;
 
 Info_1("Site upgrades initialised: scale %1", A3A_siteUpgradeMapScale);
+
+// Resource production: the commander sets each resource site to cash (default), fuel or munitions on the Resources
+// page of the Battle Menu. A site set to fuel or munitions adds nothing to the faction money.
+A3A_resourceProductionModes = ["cash", "fuel", "ammo"];
+// PLACEHOLDER amounts per income tick, index = site level 0 to 7. To be balanced once fuel and munitions are spent
+A3A_resourceFuelPerLevel = [100, 120, 140, 170, 200, 240, 280, 350];        // litres
+A3A_resourceAmmoPerLevel = [10, 12, 14, 17, 20, 24, 28, 35];
+A3A_resourceProduction = createHashMap;     // resource marker -> "fuel" or "ammo", missing = "cash" (broadcast, saved)
+

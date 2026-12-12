@@ -17057,6 +17057,21 @@
       <Key ID="STR_A3A_fn_siteUpgrades_info_max">
         <Original>No higher upgrade level is on sale.</Original>
       </Key>
+      <Key ID="STR_A3A_fn_resourceProduction_title">
+        <Original>Resource production</Original>
+      </Key>
+      <Key ID="STR_A3A_fn_resourceProduction_commanderOnly">
+        <Original>Only the commander can change what a resource site produces.</Original>
+      </Key>
+      <Key ID="STR_A3A_fn_resourceProduction_invalid">
+        <Original>That resource site or product does not exist.</Original>
+      </Key>
+      <Key ID="STR_A3A_fn_resourceProduction_notHeld">
+        <Original>The faction no longer holds that resource site.</Original>
+      </Key>
+      <Key ID="STR_A3A_fn_resourceProduction_report">
+        <Original>Resource sites produced: fuel +%1 L, munitions +%2</Original>
+      </Key>
       <Key ID="STR_A3A_fn_siteUpgrades_smugglers">
         <Original>Smugglers at upgraded sea ports brought %1 enemy magazines into the arsenal.</Original>
       </Key>
