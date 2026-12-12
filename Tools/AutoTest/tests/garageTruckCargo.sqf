@@ -109,3 +109,23 @@ ASSERT_EQ(_fullLitres, [_fuelTruck2] call A3A_fnc_fuelCargoCapacity, "an untouch
 private _fraction = [_fuelTruck2] call A3A_fnc_remainingFuel;
 ASSERT_EQ(_fraction, 1, "remaining fuel reads the tracked litres");
 deleteVehicle _fuelTruck2;
+
+// ---- A fuel or ammo truck bought for money arrives without cargo, a bought fuel drum keeps its litres
+private _boughtFuel = createVehicle ["C_Van_01_fuel_F", [420, 300, 0], [], 0, "NONE"];
+private _boughtAmmo = createVehicle ["B_Truck_01_ammo_F", [450, 300, 0], [], 0, "NONE"];
+private _emptiedFuel = [_boughtFuel] call A3A_fnc_emptyCarrierCargo;
+private _emptiedAmmo = [_boughtAmmo] call A3A_fnc_emptyCarrierCargo;
+SETTLE;
+ASSERT(_emptiedFuel, "the bought fuel truck was emptied");
+ASSERT(_emptiedAmmo, "the bought ammo truck was emptied");
+private _boughtLitres = [_boughtFuel] call A3A_fnc_fuelSourceLitres;
+ASSERT_EQ(_boughtLitres, 0, "a bought fuel truck carries no fuel");
+ASSERT_EQ(_boughtAmmo getVariable "A3A_rearmCargo", 0, "a bought ammo truck carries no rearm points");
+private _drumClass2 = (A3A_faction_reb get "vehicleFuelDrum") select 0;
+private _drum2 = createVehicle [_drumClass2, [480, 300, 0], [], 0, "NONE"];
+private _emptiedDrum = [_drum2] call A3A_fnc_emptyCarrierCargo;
+ASSERT(!_emptiedDrum, "a fuel drum bought with fuel is left alone");
+private _plain = createVehicle ["I_G_Offroad_01_F", [510, 300, 0], [], 0, "NONE"];
+private _emptiedPlain = [_plain] call A3A_fnc_emptyCarrierCargo;
+ASSERT(!_emptiedPlain, "an ordinary car has nothing to empty");
+{ deleteVehicle _x } forEach [_boughtFuel, _boughtAmmo, _drum2, _plain];

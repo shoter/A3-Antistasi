@@ -17,6 +17,8 @@
 #define A3A_HQ_SERVICE_RANGE 100
 // Most litres a fuel carrier holds without ACE, vanilla fuel trucks have a practically endless cargo (A3A_fnc_fuelCargoCapacity)
 #define A3A_FUEL_CARGO_CAP 2000
+// The same with ACE refuel, where vehicle tanks are about three times larger and fuel trucks carry 10000 L and more
+#define A3A_FUEL_CARGO_CAP_ACE 6000
 
 // ---- Fuel and munitions balance. For scale: a car tank is 10-30 L, a helicopter 250-1400 L, a plane 1000 L.
 // A full rearm is about 300 munitions for an HMG car, 3000 for a tank or APC, 6000-9000 for an attack aircraft.

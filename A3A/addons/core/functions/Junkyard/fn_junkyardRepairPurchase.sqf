@@ -56,6 +56,8 @@ publicVariable "A3A_junkyardRepairs";
 [[_player] call A3A_fnc_playerStats_getUID, [["vehiclesBought", 1]]] call A3A_fnc_playerStats_add;
 
 [_vehicle] spawn A3A_fnc_rebelVehPlacedWorker;
+// A fuel or ammo truck bought for money arrives without cargo, it is loaded from the HQ reserves in the garage
+[_vehicle, _player] call A3A_fnc_emptyCarrierCargo;
 
 private _displayName = getText (configFile >> "CfgVehicles" >> _class >> "displayName");
 [_titleStr, format [localize "STR_A3A_fn_junkyard_repair_bought", _displayName, _cost]] remoteExec ["A3A_fnc_customHint", _player];

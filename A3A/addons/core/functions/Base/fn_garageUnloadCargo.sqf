@@ -35,7 +35,8 @@ if (_fuelState isEqualType []) then {
     private _capacity = [_class] call A3A_fnc_fuelCargoCapacity;
     if (A3A_hasACE) then {
         // Negative ACE values mean infinite or disabled, those stay as they are
-        if (_aceLitres > 0) then { _fuel = floor _aceLitres; _fuelState set [2, 0] };
+        // Never more than the capped capacity, ACE fuel trucks stored before the cap can hold far more
+        if (_aceLitres > 0) then { _fuel = floor (if (_capacity > 0) then { _aceLitres min _capacity } else { _aceLitres }); _fuelState set [2, 0] };
     } else {
         if (_capacity > 0 and {_cargoFraction > 0}) then { _fuel = floor (_cargoFraction * _capacity); _fuelState set [1, 0] };
     };

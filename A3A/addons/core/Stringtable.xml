@@ -17081,6 +17081,14 @@
         <Original>Added to the faction reserves: %1 L fuel, %2 munitions.</Original>
         <Polish>Dodano do rezerw frakcji: %1 L paliwa, %2 amunicji.</Polish>
       </Key>
+      <Key ID="STR_A3A_fn_emptyCarrier_title">
+        <Original>Supply vehicle</Original>
+        <Polish>Pojazd zaopatrzeniowy</Polish>
+      </Key>
+      <Key ID="STR_A3A_fn_emptyCarrier_text">
+        <Original>Bought supply vehicles arrive empty. Store it in the garage and load it from the HQ reserves when you take it out.</Original>
+        <Polish>Kupione pojazdy zaopatrzeniowe są puste. Schowaj pojazd w garażu i załaduj go z rezerw HQ przy wyjmowaniu.</Polish>
+      </Key>
       <Key ID="STR_A3A_fn_garageLoad_loaded">
         <Original>Loaded from the faction reserves: %1 L fuel, %2 munitions.</Original>
         <Polish>Załadowano z rezerw frakcji: %1 L paliwa, %2 amunicji.</Polish>

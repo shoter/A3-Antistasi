@@ -42,6 +42,11 @@ if ("loot" in _flags and minWeaps == -1) then {
 _object setVariable ["A3A_canGarage", true, true];
 // Fuel drum and fuel tank: no vanilla refuelling of everything nearby, the litres are tracked in A3A_fuelCargo
 if (!A3A_hasACE && {"fuel" in _flags}) then { [_object, 0] remoteExecCall ["setFuelCargo", _object] };
+// With ACE refuel a carrier holds at most its capped capacity (A3A_fnc_fuelCargoCapacity), ACE's own cargo can be far larger
+if (A3A_hasACE && {!isNil "ace_refuel_fnc_getFuel"}) then {
+    private _fuelCap = [_object] call A3A_fnc_fuelCargoCapacity;
+    if (_fuelCap > 0 && {([_object] call ace_refuel_fnc_getFuel) > _fuelCap}) then { [_object, _fuelCap] call ace_refuel_fnc_setFuel };
+};
 _object setVariable ["A3A_itemPrice", _price, true];
 
 if ("save" in _flags) then {

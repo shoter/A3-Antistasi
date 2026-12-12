@@ -53,6 +53,8 @@ A3A_junkyardStock deleteAt _index;
 publicVariable "A3A_junkyardStock";
 
 [_vehicle] spawn A3A_fnc_rebelVehPlacedWorker;
+// A fuel or ammo truck bought for money arrives without cargo, it is loaded from the HQ reserves in the garage
+[_vehicle, _player] call A3A_fnc_emptyCarrierCargo;
 
 private _displayName = getText (configFile >> "CfgVehicles" >> _class >> "displayName");
 private _junkTime = [A3A_junkyardJunkDuration, 1, 1, false, 2, false, true] call A3A_fnc_timeSpan_format;

@@ -29,7 +29,7 @@ if (A3A_hasACE && {!isNil "ace_refuel_fnc_getFuel"}) exitWith {
     private _litres = [_source] call ace_refuel_fnc_getFuel;
     // Negative values are ACE's "infinite" and "disabled" markers, neither is drained here
     if (_litres < 0) exitWith { -1 };
-    if (_take != 0) then { [_source, (_litres - _take) max 0 min ((getNumber (_cfg >> "ace_refuel_fuelCargo")) max _litres)] call ace_refuel_fnc_setFuel };
+    if (_take != 0) then { [_source, (_litres - _take) max 0 min (([_source] call A3A_fnc_fuelCargoCapacity) max _litres)] call ace_refuel_fnc_setFuel };
     _litres;
 };
 

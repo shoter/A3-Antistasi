@@ -213,6 +213,7 @@ class CfgFunctions
             class garageServiceVehicle {};
             class garageUnloadCargo {};
             class hqRestoreVehicles {};
+            class emptyCarrierCargo {};
             class suppliesFIA {};
             class suppliesReward {};
             class suppliesFormat {};

@@ -40,6 +40,8 @@ private _fnc_placed = {
 	[_vehicle, teamPlayer] call A3A_fnc_AIVehInit;
 	[[player] call A3A_fnc_playerStats_getUID, [["vehiclesBought", 1]]] remoteExecCall ["A3A_fnc_playerStats_add", 2];
 	[_vehicle] remoteExec ["A3A_fnc_rebelVehPlacedWorker", 2];
+	// A fuel or ammo truck bought for money arrives without cargo, it is loaded from the HQ reserves in the garage
+	[_vehicle, player] remoteExecCall ["A3A_fnc_emptyCarrierCargo", 2];
 };
 
 [_typeVehX, _fnc_placed, {false}, [_cost], nil, nil, nil, _extraMessage] call HR_GRG_fnc_confirmPlacement;

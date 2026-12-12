@@ -45,6 +45,11 @@ _veh setAmmoCargo 0; // disable vanilla rearm
 // disable vanilla refuel: fuel carriers keep their litres in A3A_fuelCargo (A3A_fnc_fuelSourceLitres) and give them
 // out through the vehicle service dialog. With ACE refuel ACE keeps its own fuel cargo
 if (!A3A_hasACE && {getNumber (configOf _veh >> "transportFuel") > 0}) then { [_veh, 0] remoteExecCall ["setFuelCargo", _veh] };
+// With ACE refuel a carrier holds at most its capped capacity (A3A_fnc_fuelCargoCapacity), ACE's own cargo can be far larger
+if (A3A_hasACE && {!isNil "ace_refuel_fnc_getFuel"}) then {
+    private _fuelCap = [_veh] call A3A_fnc_fuelCargoCapacity;
+    if (_fuelCap > 0 && {([_veh] call ace_refuel_fnc_getFuel) > _fuelCap}) then { [_veh, _fuelCap] call ace_refuel_fnc_setFuel };
+};
 
 // Sync the vehicle textures if necessary
 // Removed 4-5-25 as trial. Vanilla vehicles seem to be fixed at least
