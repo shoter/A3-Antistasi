@@ -17073,6 +17073,10 @@
       <Key ID="STR_A3A_fn_siteUpgrades_info_max">
         <Original>No higher upgrade level is on sale.</Original>
       </Key>
+      <Key ID="STR_A3A_fn_garageLoad_loaded">
+        <Original>Loaded from the faction reserves: %1 L fuel, %2 munitions.</Original>
+        <Polish>Załadowano z rezerw frakcji: %1 L paliwa, %2 amunicji.</Polish>
+      </Key>
       <Key ID="STR_A3A_fn_garageService_title">
         <Original>Garage service</Original>
         <Polish>Serwis garażu</Polish>

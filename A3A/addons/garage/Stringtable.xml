@@ -647,6 +647,26 @@
         <Original>A vehicle you take out is rearmed from the faction munitions reserve. Pylons are not rearmed.</Original>
         <Polish>Wyjmowany pojazd jest uzbrajany z rezerwy amunicji frakcji. Pylony nie są uzbrajane.</Polish>
       </Key>
+      <Key ID="STR_HR_GRG_Load_title">
+        <Original>Load from HQ reserves</Original>
+        <Polish>Załaduj z rezerw HQ</Polish>
+      </Key>
+      <Key ID="STR_HR_GRG_Load_fuel">
+        <Original>Fuel</Original>
+        <Polish>Paliwo</Polish>
+      </Key>
+      <Key ID="STR_HR_GRG_Load_ammo">
+        <Original>Munitions</Original>
+        <Polish>Amunicja</Polish>
+      </Key>
+      <Key ID="STR_HR_GRG_Load_tooltip">
+        <Original>Trucks are stored empty: their cargo went to the faction reserves. Set how much to load when you take this one out, up to what fits and what the reserve holds.</Original>
+        <Polish>Ciężarówki są przechowywane puste: ładunek trafił do rezerw frakcji. Ustaw, ile załadować przy wyjmowaniu, do pojemności i stanu rezerwy.</Polish>
+      </Key>
+      <Key ID="STR_HR_GRG_Feedback_addVehicle_Unloaded">
+        <Original>Unloaded into the HQ reserves: %1 L fuel, %2 munitions</Original>
+        <Polish>Rozładowano do rezerw HQ: %1 L paliwa, %2 amunicji</Polish>
+      </Key>
       <Key ID="STR_HR_GRG_Supplies_tooltip">
         <Original>Fuel and munitions reserves of the faction</Original>
         <Polish>Zapasy paliwa i amunicji frakcji</Polish>

@@ -34,6 +34,12 @@ private _fnc_placed = {
     if (!isNull _veh && {_refuel || _rearm} && {!isNil "A3A_fnc_garageServiceVehicle"}) then {
         [_veh, _refuel, _rearm, player] remoteExec ["A3A_fnc_garageServiceVehicle", 2];
     };
+    // Antistasi: a fuel truck or ammo truck is stored empty, load what the player set with the garage sliders
+    private _loadFuel = missionNamespace getVariable ["HR_GRG_loadFuel", 0];
+    private _loadAmmo = missionNamespace getVariable ["HR_GRG_loadAmmo", 0];
+    if (!isNull _veh && {_loadFuel > 0 || _loadAmmo > 0} && {!isNil "A3A_fnc_garageLoadCargo"}) then {
+        [_veh, _loadFuel, _loadAmmo, player] remoteExec ["A3A_fnc_garageLoadCargo", 2];
+    };
     _veh call HR_GRG_fnc_vehInit;
 
     private _fnc = if (!isNull _veh) then {"HR_GRG_fnc_removeFromPool"} else {"HR_GRG_fnc_releaseAllVehicles"};

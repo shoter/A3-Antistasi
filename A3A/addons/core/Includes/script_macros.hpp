@@ -15,6 +15,8 @@
 #define A3A_REARM_PRICE_MUL 0.2
 // A vehicle this close to the HQ can be rearmed and refuelled from the faction reserves (A3A_fnc_serviceSupplySource)
 #define A3A_HQ_SERVICE_RANGE 100
+// Most litres a fuel carrier holds without ACE, vanilla fuel trucks have a practically endless cargo (A3A_fnc_fuelCargoCapacity)
+#define A3A_FUEL_CARGO_CAP 10000
 
 // Rearm points held by vehicle ammo sources, see A3A_resourceVehValues in fn_initVarServer.sqf
 #define A3A_REARM_POINTS_AMMO_CRATE 10000

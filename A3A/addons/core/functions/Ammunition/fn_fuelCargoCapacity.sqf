@@ -1,0 +1,27 @@
+/*
+Maintainer: Shoter
+    Litres of fuel a fuel drum, fuel tank or fuel truck can carry, 0 when it carries none.
+    With ACE refuel: the ACE fuel cargo of the class. Without: the vanilla transportFuel, capped at
+    A3A_FUEL_CARGO_CAP because vanilla fuel trucks have a practically endless cargo (1e12).
+
+Arguments:
+    <STRING or OBJECT> Classname or vehicle
+
+Return Value:
+    <SCALAR> Capacity in litres, 0 for vehicles without fuel cargo
+
+Scope: Any
+Environment: Any
+Public: No
+Dependencies: A3A_hasACE
+
+Example:
+    private _litres = ["C_Van_01_fuel_F"] call A3A_fnc_fuelCargoCapacity;
+*/
+#include "..\..\script_component.hpp"
+
+params [["_vehicle", "", ["", objNull]]];
+private _cfg = if (_vehicle isEqualType objNull) then { configOf _vehicle } else { configFile >> "CfgVehicles" >> _vehicle };
+
+if (missionNamespace getVariable ["A3A_hasACE", false]) exitWith { (getNumber (_cfg >> "ace_refuel_fuelCargo")) max 0 };
+((getNumber (_cfg >> "transportFuel")) max 0) min A3A_FUEL_CARGO_CAP;

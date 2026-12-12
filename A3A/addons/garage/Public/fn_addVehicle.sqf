@@ -194,6 +194,10 @@ private _addVehicle = {
     };
 
     private _stateData = [_this] call HR_GRG_fnc_getState;
+    // Antistasi: fuel and ammo trucks are stored empty, their cargo goes to the faction reserves
+    ([_stateData, _class] call A3A_fnc_garageUnloadCargo) params ["_fuelUnloaded", "_ammoUnloaded"];
+    _unloaded set [0, (_unloaded # 0) + _fuelUnloaded];
+    _unloaded set [1, (_unloaded # 1) + _ammoUnloaded];
     private _customisation = [_this] call BIS_fnc_getVehicleCustomization;
     private _lockTime = [systemTimeUTC, []] select (_lockUID isEqualTo "");
 
@@ -219,6 +223,7 @@ private _addVehicle = {
 private _locking = if (_lockUID isEqualTo "") then {false} else {true};
 private _lockName = if (_locking) then { name _player } else { "" };
 private _catsRequiringUpdate = [];
+private _unloaded = [0, 0];     // litres of fuel and munitions moved to the faction reserves
 
 // Remove ACE cargo first, otherwise it'll be stuck underground forever
 {
@@ -257,4 +262,7 @@ if !(HR_GRG_Users isEqualTo []) then {
 };
 
 ["STR_HR_GRG_Feedback_addVehicle_Success", [cfgDispName(_class)] ] remoteExec ["HR_GRG_fnc_Hint", _client];
+if (_unloaded isNotEqualTo [0, 0]) then {
+    ["STR_HR_GRG_Feedback_addVehicle_Unloaded", _unloaded] remoteExec ["HR_GRG_fnc_Hint", _client];
+};
 true;

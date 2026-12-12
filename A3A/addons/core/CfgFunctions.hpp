@@ -98,6 +98,7 @@ class CfgFunctions
             class fillLootCrate {};
             class generateRebelGear {};
             class getRadio {};
+            class fuelCargoCapacity {};
             class fuelSourceLitres {};
             class getResourceCargo {};
             class serviceSupplySource {};
@@ -208,7 +209,9 @@ class CfgFunctions
             class resourceCheckSkipTime {};
             class resourcesFIA {};
             class returnMuzzle {};
+            class garageLoadCargo {};
             class garageServiceVehicle {};
+            class garageUnloadCargo {};
             class hqRestoreVehicles {};
             class suppliesFIA {};
             class suppliesFormat {};

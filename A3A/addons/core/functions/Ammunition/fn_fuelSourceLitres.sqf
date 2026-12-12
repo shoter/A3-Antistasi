@@ -1,11 +1,11 @@
 /*
 Maintainer: Shoter
     Litres of fuel a fuel drum, fuel tank or fuel truck still carries, and optionally takes some out.
-    With ACE refuel the ACE fuel cargo is used, otherwise the vanilla fuel cargo (fraction x transportFuel).
+    With ACE refuel the ACE fuel cargo is used, otherwise the vanilla fuel cargo (fraction x A3A_fnc_fuelCargoCapacity).
 
 Arguments:
     <OBJECT> Fuel source
-    <SCALAR> Litres to take out [DEFAULT = 0, only reads]
+    <SCALAR> Litres to take out, a negative amount adds up to the capacity [DEFAULT = 0, only reads]
 
 Return Value:
     <SCALAR> Litres in the source before taking, -1 when the object carries no fuel cargo
@@ -29,13 +29,13 @@ if (A3A_hasACE && {!isNil "ace_refuel_fnc_getFuel"}) exitWith {
     private _litres = [_source] call ace_refuel_fnc_getFuel;
     // Negative values are ACE's "infinite" and "disabled" markers, neither is drained here
     if (_litres < 0) exitWith { -1 };
-    if (_take > 0) then { [_source, (_litres - _take) max 0] call ace_refuel_fnc_setFuel };
+    if (_take != 0) then { [_source, (_litres - _take) max 0 min ((getNumber (_cfg >> "ace_refuel_fuelCargo")) max _litres)] call ace_refuel_fnc_setFuel };
     _litres;
 };
 
-private _capacity = getNumber (_cfg >> "transportFuel");
+private _capacity = [_source] call A3A_fnc_fuelCargoCapacity;      // capped, vanilla fuel trucks are practically endless
 if (_capacity <= 0) exitWith { -1 };
 private _litres = (getFuelCargo _source) * _capacity;
 // setFuelCargo needs the object to be local
-if (_take > 0) then { [_source, ((_litres - _take) max 0) / _capacity] remoteExecCall ["setFuelCargo", _source] };
+if (_take != 0) then { [_source, (((_litres - _take) max 0) / _capacity) min 1] remoteExecCall ["setFuelCargo", _source] };
 _litres;

@@ -36,6 +36,9 @@ private _ctrlSourcePanelFuel = _disp displayCtrl HR_GRG_IDC_SourcePanelFuel;
 private _ctrlSourcePanelRepair = _disp displayCtrl HR_GRG_IDC_SourcePanelRepair;
 private _ctrlInfoPanel = _disp displayCtrl HR_GRG_IDC_InfoPanel;
 
+// "Load from HQ reserves" sliders, only for a selected fuel truck or ammo truck
+[] call HR_GRG_fnc_updateLoadPanel;
+
 if (!isClass (configFile >> "CfgVehicles" >> _class)) exitWith {
     _ctrlInfoPanel ctrlSetStructuredText text "";
 };

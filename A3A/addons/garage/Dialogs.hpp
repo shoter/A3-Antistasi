@@ -539,6 +539,83 @@ class HR_GRG_VehicleSelect
         };
 
         // Camera controls hint
+        // "Load from HQ reserves": only for a selected fuel truck or ammo truck, above the key bind hint.
+        // HR_GRG_fnc_updateLoadPanel shows the group, then hides the row that does not apply to the vehicle.
+        class HR_GRG_LoadControlsGroup: HR_GRG_RscControlsGroup
+        {
+            idc = HR_GRG_IDC_LoadGroup;
+            x = SCREEN_LEFT + 39 * GRID_NOUISCALE_W;
+            y = SCREEN_BOTTOM - 19 * GRID_NOUISCALE_H;
+            w = 36 * GRID_NOUISCALE_W;
+            h = 12 * GRID_NOUISCALE_H;
+
+            class controls
+            {
+                // Fills the whole group on purpose, the title and the two rows below are drawn on top of it
+                class HR_GRG_LoadBackground: HR_GRG_RscText
+                {
+                    x = 0;
+                    y = 0;
+                    w = 36 * GRID_NOUISCALE_W;
+                    h = 12 * GRID_NOUISCALE_H;
+                };
+                class HR_GRG_LoadTitle: HR_GRG_RscText
+                {
+                    text = $STR_HR_GRG_Load_title;
+                    tooltip = $STR_HR_GRG_Load_tooltip;
+                    colorBackground[] = {0,0,0,0};
+                    sizeEx = TEXT_SIZE_MEDIUM;
+                    x = 0.5 * GRID_NOUISCALE_W;
+                    y = 0;
+                    w = 35 * GRID_NOUISCALE_W;
+                    h = 3.5 * GRID_NOUISCALE_H;
+                };
+                class HR_GRG_LoadFuelLabel: HR_GRG_LoadTitle
+                {
+                    idc = HR_GRG_IDC_LoadFuelLabel;
+                    text = $STR_HR_GRG_Load_fuel;
+                    sizeEx = TEXT_SIZE_SMALL;
+                    y = 4 * GRID_NOUISCALE_H;
+                    w = 8 * GRID_NOUISCALE_W;
+                    h = 3 * GRID_NOUISCALE_H;
+                };
+                class HR_GRG_LoadFuelSlider: HR_GRG_RscXSlider
+                {
+                    idc = HR_GRG_IDC_LoadFuelSlider;
+                    tooltip = $STR_HR_GRG_Load_tooltip;
+                    onSliderPosChanged = "[true] call HR_GRG_fnc_updateLoadPanel;";
+                    x = 9 * GRID_NOUISCALE_W;
+                    y = 4.25 * GRID_NOUISCALE_H;
+                    w = 14 * GRID_NOUISCALE_W;
+                    h = 2.5 * GRID_NOUISCALE_H;
+                };
+                class HR_GRG_LoadFuelValue: HR_GRG_LoadFuelLabel
+                {
+                    idc = HR_GRG_IDC_LoadFuelValue;
+                    text = "";
+                    style = ST_RIGHT;
+                    x = 23.5 * GRID_NOUISCALE_W;
+                    w = 12 * GRID_NOUISCALE_W;
+                };
+                class HR_GRG_LoadAmmoLabel: HR_GRG_LoadFuelLabel
+                {
+                    idc = HR_GRG_IDC_LoadAmmoLabel;
+                    text = $STR_HR_GRG_Load_ammo;
+                    y = 8 * GRID_NOUISCALE_H;
+                };
+                class HR_GRG_LoadAmmoSlider: HR_GRG_LoadFuelSlider
+                {
+                    idc = HR_GRG_IDC_LoadAmmoSlider;
+                    y = 8.25 * GRID_NOUISCALE_H;
+                };
+                class HR_GRG_LoadAmmoValue: HR_GRG_LoadFuelValue
+                {
+                    idc = HR_GRG_IDC_LoadAmmoValue;
+                    y = 8 * GRID_NOUISCALE_H;
+                };
+            };
+        };
+
         class HR_GRG_KeyBindHint: HR_GRG_RscStructuredText
         {
             idc = HR_GRG_IDC_KeyBindHint;
