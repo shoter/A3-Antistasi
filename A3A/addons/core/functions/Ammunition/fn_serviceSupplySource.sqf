@@ -29,10 +29,15 @@ FIX_LINE_NUMBERS()
 params [["_mode", "rearm", [""]], ["_center", objNull, [objNull]], ["_veh", objNull, [objNull]]];
 
 private _found = if (_mode == "refuel") then {
-    private _near = (nearestObjects [getPosATL _center, ["LandVehicle", "Thing", "ReammoBox_F"], 25]) select {
-        alive _x && {_x != _veh} && {(side group _x) in [sideUnknown, teamPlayer]} && {speed _x < 1} && {([_x] call A3A_fnc_fuelSourceLitres) > 0}
+    // Every object near the centre, not a class list or nearestObjects with a position: both miss a fuel drum
+    // at times. getObjectType 8 leaves out map objects, the fuel pumps of the terrain keep their own fuel system
+    private _near = (_center nearObjects 25) select {
+        getObjectType _x == 8 && {alive _x} && {_x != _veh} && {(side group _x) in [sideUnknown, teamPlayer]} && {speed _x < 1} && {([_x] call A3A_fnc_fuelSourceLitres) > 0}
     };
-    if (_near isEqualTo []) then { [objNull, -1] } else { [_near # 0, [_near # 0] call A3A_fnc_fuelSourceLitres] };
+    if (_near isEqualTo []) then { [objNull, -1] } else {
+        _near = [_near, [], { _x distance _center }, "ASCEND"] call BIS_fnc_sortBy;
+        [_near # 0, [_near # 0] call A3A_fnc_fuelSourceLitres]
+    };
 } else {
     [_mode, getPosATL _center, 25] call A3A_fnc_lookForSupplyVehicle;
 };

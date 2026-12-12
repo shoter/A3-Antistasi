@@ -1,7 +1,7 @@
 /*
 Maintainer: Shoter
     Litres of fuel a fuel drum, fuel tank or fuel truck still carries, and optionally takes some out.
-    With ACE refuel the ACE fuel cargo is used, otherwise the vanilla fuel cargo (fraction x A3A_fnc_fuelCargoCapacity).
+    With ACE refuel the ACE fuel cargo is used, otherwise the litres in the A3A_fuelCargo variable of the carrier.
 
 Arguments:
     <OBJECT> Fuel source
@@ -35,7 +35,9 @@ if (A3A_hasACE && {!isNil "ace_refuel_fnc_getFuel"}) exitWith {
 
 private _capacity = [_source] call A3A_fnc_fuelCargoCapacity;      // capped, vanilla fuel trucks are practically endless
 if (_capacity <= 0) exitWith { -1 };
-private _litres = (getFuelCargo _source) * _capacity;
-// setFuelCargo needs the object to be local
-if (_take != 0) then { [_source, (((_litres - _take) max 0) / _capacity) min 1] remoteExecCall ["setFuelCargo", _source] };
+// Without ACE the litres are kept in A3A_fuelCargo. The vanilla fuel cargo is switched off (A3A_fnc_AIVEHinit,
+// A3A_fnc_initObject, HR_GRG_fnc_setFuel), it would refuel everything nearby for free. A carrier that was never
+// touched is full
+private _litres = (_source getVariable ["A3A_fuelCargo", _capacity]) max 0 min _capacity;
+if (_take != 0) then { _source setVariable ["A3A_fuelCargo", (_litres - _take) max 0 min _capacity, true] };
 _litres;

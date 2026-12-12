@@ -731,9 +731,9 @@ private _rearmHM = createHashMap;
 	} forEach _x;
 } forEach [A3A_faction_occ get "vehiclesAmmoTrucks", A3A_faction_inv get "vehiclesAmmoTrucks"];
 
-// The template number of these is only the buy price, the points are set here
-_rearmHM set [(A3A_faction_reb get "vehicleAmmoStation") # 0, A3A_REARM_POINTS_AMMO_CRATE];
-_rearmHM set [(A3A_faction_reb get "vehicleAmmoContainer") # 0, A3A_REARM_POINTS_AMMO_CONTAINER];
+// The template number of these is their price in munitions and also their rearm points: a box holds what it cost
+_rearmHM set [(A3A_faction_reb get "vehicleAmmoStation") # 0, (A3A_faction_reb get "vehicleAmmoStation") # 1];
+_rearmHM set [(A3A_faction_reb get "vehicleAmmoContainer") # 0, (A3A_faction_reb get "vehicleAmmoContainer") # 1];
 //+ (_x get "vehiclesFuelTrucks") + (_x get "vehiclesRepairTrucks")];
 _resourceVehValues set ["rearm", _rearmHM];
 

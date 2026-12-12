@@ -42,6 +42,9 @@ if (_side == teamPlayer) then
 };
 
 _veh setAmmoCargo 0; // disable vanilla rearm
+// disable vanilla refuel: fuel carriers keep their litres in A3A_fuelCargo (A3A_fnc_fuelSourceLitres) and give them
+// out through the vehicle service dialog. With ACE refuel ACE keeps its own fuel cargo
+if (!A3A_hasACE && {getNumber (configOf _veh >> "transportFuel") > 0}) then { [_veh, 0] remoteExecCall ["setFuelCargo", _veh] };
 
 // Sync the vehicle textures if necessary
 // Removed 4-5-25 as trial. Vanilla vehicles seem to be fixed at least

@@ -40,6 +40,8 @@ if ("loot" in _flags and minWeaps == -1) then {
 };
 
 _object setVariable ["A3A_canGarage", true, true];
+// Fuel drum and fuel tank: no vanilla refuelling of everything nearby, the litres are tracked in A3A_fuelCargo
+if (!A3A_hasACE && {"fuel" in _flags}) then { [_object, 0] remoteExecCall ["setFuelCargo", _object] };
 _object setVariable ["A3A_itemPrice", _price, true];
 
 if ("save" in _flags) then {

@@ -37,7 +37,8 @@ ASSERT_EQ(_refuelFar, _want, "no fuel source far from the HQ");
 // A fuel drum next to the vehicle comes before the reserve, also far from the HQ
 private _drumClass = (A3A_faction_reb get "vehicleFuelDrum") select 0;
 private _drum = createVehicle [_drumClass, (getPosATL _farVeh) vectorAdd [5, 0, 0], [], 0, "NONE"];
-SETTLE;
+// A supply object has to stand still, a new drum needs a moment to settle
+sleep 3;
 private _drumLitres = [_drum] call A3A_fnc_fuelSourceLitres;
 ASSERT(_drumLitres > 0, "a new fuel drum carries fuel");
 private _refuelDrum = ["refuel", _farVeh, _farVeh] call A3A_fnc_serviceSupplySource;
@@ -53,7 +54,7 @@ ASSERT_EQ(_notSource, -1, "an offroad is no fuel source");
 // An ammo box next to the vehicle comes before the reserve
 private _boxClass = (A3A_faction_reb get "vehicleAmmoStation") select 0;
 private _box = createVehicle [_boxClass, (getPosATL _veh) vectorAdd [5, 0, 0], [], 0, "NONE"];
-SETTLE;
+sleep 3;
 private _rearmBox = ["rearm", _veh, _veh] call A3A_fnc_serviceSupplySource;
 ASSERT(_rearmBox select 0 isEqualTo _box, "the ammo box is the source");
 ASSERT(!(_rearmBox select 2), "an ammo box is not the HQ reserve");

@@ -16,7 +16,7 @@ _fuelTruck allowDamage false;
 private _fuelCapacity = [_fuelTruck] call A3A_fnc_fuelCargoCapacity;
 ASSERT(_fuelCapacity <= 10000, "the fuel cargo capacity is capped");
 ASSERT(_fuelCapacity > 0, "the test fuel truck carries fuel");
-_fuelTruck setFuelCargo 0.5;
+_fuelTruck setVariable ["A3A_fuelCargo", 0.5 * _fuelCapacity, true];
 SETTLE;
 
 private _fuelState = [_fuelTruck] call HR_GRG_fnc_getState;
@@ -89,3 +89,23 @@ ASSERT_EQ(_unloadedCar, _want, "an offroad has nothing to unload");
 { deleteVehicle _x } forEach [_fuelTruck, _ammoTruck, _car];
 server setVariable ["fuelFIA", _oldFuel, true];
 server setVariable ["ammoFIA", _oldAmmo, true];
+
+// ---- Scales: one rearm point is one munition, a box holds what it costs
+private _station = A3A_faction_reb get "vehicleAmmoStation";
+private _stationPoints = [_station select 0, "rearm", false] call A3A_fnc_getResourceCargo;
+ASSERT_EQ(_stationPoints, _station select 1, "the ammo station holds the munitions it costs");
+private _container = A3A_faction_reb get "vehicleAmmoContainer";
+private _containerPoints = [_container select 0, "rearm", false] call A3A_fnc_getResourceCargo;
+ASSERT_EQ(_containerPoints, _container select 1, "the ammo container holds the munitions it costs");
+ASSERT(_ammoCapacity <= 2 * (_container select 1), "an ammo truck is on the scale of the ammo container");
+
+// ---- Vanilla refuelling is off: a vehicle that went through vehicle init has no vanilla fuel cargo, but full litres
+private _fuelTruck2 = createVehicle ["C_Van_01_fuel_F", [390, 300, 0], [], 0, "NONE"];
+[_fuelTruck2, teamPlayer] call A3A_fnc_AIVEHinit;
+SETTLE;
+ASSERT_EQ(getFuelCargo _fuelTruck2, 0, "the vanilla fuel cargo is switched off");
+private _fullLitres = [_fuelTruck2] call A3A_fnc_fuelSourceLitres;
+ASSERT_EQ(_fullLitres, [_fuelTruck2] call A3A_fnc_fuelCargoCapacity, "an untouched fuel truck is full");
+private _fraction = [_fuelTruck2] call A3A_fnc_remainingFuel;
+ASSERT_EQ(_fraction, 1, "remaining fuel reads the tracked litres");
+deleteVehicle _fuelTruck2;

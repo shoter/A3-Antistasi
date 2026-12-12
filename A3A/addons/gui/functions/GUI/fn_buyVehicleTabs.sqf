@@ -447,7 +447,7 @@ if  (_tab in ["other"]) then
         _itemPic ctrlSetText _iconPath;
 
         if (_className in [(A3A_faction_reb get 'vehicleFuelTank')#0, (A3A_faction_reb get 'vehicleFuelDrum')#0]) then {
-            private _refuelCount = if (A3A_hasACE) then {getNumber (_configClass >> "ace_refuel_fuelCargo")} else {getNumber (_configClass >> "transportFuel")};
+            private _refuelCount = [_className] call A3A_fnc_fuelCargoCapacity;      // capped without ACE, vanilla carriers are practically endless
             _itemPic ctrlSetTooltip format [localize "STR_antistasi_dialogs_buy_vehicle_refuel_tooltip", _displayName, _refuelCount];
         };
         if (_className isEqualTo (A3A_faction_reb get 'surrenderCrate')) then {

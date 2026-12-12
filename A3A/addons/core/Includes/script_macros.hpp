@@ -18,8 +18,9 @@
 // Most litres a fuel carrier holds without ACE, vanilla fuel trucks have a practically endless cargo (A3A_fnc_fuelCargoCapacity)
 #define A3A_FUEL_CARGO_CAP 10000
 
-// Rearm points held by vehicle ammo sources, see A3A_resourceVehValues in fn_initVarServer.sqf
-#define A3A_REARM_POINTS_AMMO_CRATE 10000
-#define A3A_REARM_POINTS_AMMO_CONTAINER 50000
-#define A3A_REARM_POINTS_AMMO_TRUCK 100000
-#define A3A_REARM_POINTS_DEFAULT 50000
+// Rearm points held by vehicle ammo sources, see A3A_resourceVehValues in fn_initVarServer.sqf.
+// One rearm point is one munition of the faction reserve: a truck stored in the garage unloads its points 1:1, and
+// the ammo station and ammo container carry exactly the munitions they cost (their template price).
+// Truck values are placeholders on the scale of the ammo container (12000)
+#define A3A_REARM_POINTS_AMMO_TRUCK 24000
+#define A3A_REARM_POINTS_DEFAULT 12000
