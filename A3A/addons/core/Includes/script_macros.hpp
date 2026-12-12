@@ -13,6 +13,8 @@
 
 // Ammo points charged per magazine price for vehicle rearming, shared by the rearm dialog and the garrison resupply trucks
 #define A3A_REARM_PRICE_MUL 0.2
+// A vehicle this close to the HQ can be rearmed and refuelled from the faction reserves (A3A_fnc_serviceSupplySource)
+#define A3A_HQ_SERVICE_RANGE 100
 
 // Rearm points held by vehicle ammo sources, see A3A_resourceVehValues in fn_initVarServer.sqf
 #define A3A_REARM_POINTS_AMMO_CRATE 10000

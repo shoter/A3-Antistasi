@@ -78,6 +78,22 @@ private _fnc_getName = {
     getText (configFile >> _cfg >> _name >> "displayName");
 };
 
+// Where the supplies come from: an ammo box, ammo truck or fuel source within 25 m first, else the faction reserve
+// when the vehicle is within 100 m of the HQ. Returns [supply object, points or litres, from the HQ reserve]
+private _fnc_findSupply = {
+    params ["_supplyMode"];
+    [_supplyMode, _supplyCenter, _veh] call A3A_fnc_serviceSupplySource;
+};
+
+// Text of the "resource vehicle" line for what _fnc_findSupply found
+private _fnc_supplyText = {
+    params ["_supplyMode", "_supplyVehicle", "_available", "_fromHQ"];
+    private _isFuel = _supplyMode == "refuel";
+    if (_fromHQ) exitWith { format [localize (["STR_antistasi_vehService_sourceHQRearm", "STR_antistasi_vehService_sourceHQRefuel"] select _isFuel), floor _available] };
+    if (isNull _supplyVehicle) exitWith { "None found" };
+    format [["%1 (%2 points)", "%1 (%2 L)"] select _isFuel, getText (configFile >> "CfgVehicles" >> typeOf _supplyVehicle >> "displayName"), round _available];
+};
+
 private _fnc_getPrice = {
     params ["_mag"];
     private _price = [_mag, "mag"] call A3A_GUI_fnc_calculateItemPrice;
@@ -92,9 +108,15 @@ switch (_mode) do
         _titlebarText ctrlSetText format ["Vehicle Service (%1)", _vehName];
 
         _repairButton ctrlEnable false;
-        _refuelButton ctrlEnable false;
         _repairButton ctrlSetTooltip "Feature coming soon";
-        _refuelButton ctrlSetTooltip "Feature coming soon";
+        // Refuel: from a fuel drum, fuel tank or fuel truck within 25 m, or from the faction fuel reserve near the HQ
+        private _fuelCapacity = getNumber (_vehConfig >> "ace_refuel_fuelCapacity");
+        if (_fuelCapacity <= 0) then { _fuelCapacity = getNumber (_vehConfig >> "fuelCapacity") };
+        _display setVariable ["A3A_fuelCapacity", _fuelCapacity];
+        if (_fuelCapacity <= 0) then {
+            _refuelButton ctrlEnable false;
+            _refuelButton ctrlSetTooltip localize "STR_antistasi_vehService_noTank";
+        };
         private _usePylons = isClass _pylonConfig;
         if !(_usePylons) then {
             _pylonButton ctrlEnable false;
@@ -132,13 +154,7 @@ switch (_mode) do
 
         switch (_selectedTab) do {
             case ("rearm"): {
-                (["rearm", getPosATL _supplyCenter, 25] call A3A_fnc_lookForSupplyVehicle) params ["_selSupplyVehicle", "_remCargo"];
-                if (isNull _selSupplyVehicle) then {
-                    _resVehicle ctrlSetText "None found";
-                } else {
-                    private _vehicleName = [typeOf _selSupplyVehicle, "CfgVehicles"] call _fnc_getName;
-                    _resVehicle ctrlSetText format ["%1 (%2 points)", _vehicleName, round _remCargo];
-                };
+                _resVehicle ctrlSetText (["rearm"] + (["rearm"] call _fnc_findSupply) call _fnc_supplyText);
                 
 
                 // new format? [magclass, turret, bulletCount, origCount]
@@ -238,13 +254,7 @@ switch (_mode) do
                 // credit to the listed authors of the master setup file as of 2026.01.05: mharris001, neilzar, kexanone
                 _display setVariable ["A3A_building", true];
 
-                (["pylon", getPosATL _supplyCenter, 25] call A3A_fnc_lookForSupplyVehicle) params ["_selSupplyVehicle", "_remCargo"];
-                if (isNull _selSupplyVehicle) then {
-                    _resVehicle ctrlSetText "None found";
-                } else {
-                    private _vehicleName = [typeOf _selSupplyVehicle, "CfgVehicles"] call _fnc_getName;
-                    _resVehicle ctrlSetText format ["%1 (%2 points)", _vehicleName, round _remCargo];
-                };
+                _resVehicle ctrlSetText (["pylon"] + (["pylon"] call _fnc_findSupply) call _fnc_supplyText);
 
                 _pylonPicture ctrlSetText getText (_pylonConfig >> "uiPicture");
                 _pylonPicture ctrlEnable false;
@@ -353,7 +363,34 @@ switch (_mode) do
             };
 
             case ("refuel"): {
+                _resVehicle ctrlSetText (["refuel"] + (["refuel"] call _fnc_findSupply) call _fnc_supplyText);
 
+                // One row, built like a rearm row so the slider, Reset and Full restore work the same way:
+                // [["", [-1], litres in the tank, tank capacity], percent text, slider, name text]
+                private _capacity = _display getVariable ["A3A_fuelCapacity", 0];
+                if (_capacity <= 0) exitWith {};
+                private _litresNow = (floor ((fuel _veh) * _capacity)) min _capacity;
+
+                private _textCtrl = _display ctrlCreate ["A3A_Text_Small", -1, _dynamicTable];
+                _textCtrl ctrlSetPosition [0, 0, GRID_W*45, GRID_H*4];
+                _textCtrl ctrlSetText format [localize "STR_antistasi_vehService_fuelRow", _capacity];
+                _textCtrl ctrlCommit 0;
+
+                private _percentCtrl = _display ctrlCreate ["A3A_Text_Small", A3A_IDC_SETUP_PARAMSROWS, _dynamicTable];
+                _percentCtrl ctrlSetPosition [GRID_W*54, 0, GRID_W*12, GRID_H*4];
+                _percentCtrl ctrlCommit 0;
+
+                private _sliderCtrl = _display ctrlCreate ["A3A_Slider", A3A_IDC_SETUP_PARAMSROWS, _dynamicTable];
+                _sliderCtrl ctrlAddEventHandler ["sliderPosChanged", {["onAmmoSliderChanged", _this] spawn A3A_GUI_fnc_vehServiceDialog}];
+                _sliderCtrl ctrlSetPosition [GRID_W*67, 0, GRID_W*30, GRID_H*4];
+                _sliderCtrl sliderSetRange [0, _capacity];
+                _sliderCtrl sliderSetSpeed [1 max 0.01*_capacity, 1, 1];
+                _sliderCtrl ctrlCommit 0;
+
+                private _row = [["", [-1], _litresNow, _capacity], _percentCtrl, _sliderCtrl, _textCtrl];
+                _display setVariable ["rearmData", [_row]];
+                ["onAmmoSliderChanged", [_sliderCtrl, -1]] call A3A_GUI_fnc_vehServiceDialog;
+                ["calculateCosts"] call A3A_GUI_fnc_vehServiceDialog;
             };
             default {
 
@@ -405,8 +442,10 @@ switch (_mode) do
         private _prettyPurchaseList = [];
         private _stringSuffix = [_mode, "rearm"] select (_mode isEqualTo "pylon");
 
-        ([_mode, getPosATL _supplyCenter, 25] call A3A_fnc_lookForSupplyVehicle) params ["_selSupplyVehicle", "_remCargo"];
+        ([_mode] call _fnc_findSupply) params ["_selSupplyVehicle", "_remCargo", "_fromHQ"];
         _display setVariable ["A3A_supplyVehicle", _selSupplyVehicle];
+        _display setVariable ["A3A_supplyFromHQ", _fromHQ];
+        _resVehicle ctrlSetText ([_mode, _selSupplyVehicle, _remCargo, _fromHQ] call _fnc_supplyText);
 
         switch (_mode) do {
             case "rearm": {
@@ -533,7 +572,15 @@ switch (_mode) do
             };
 
             case ("refuel"): {
-
+                // One litre of the source per litre of tank
+                {
+                    _x params ["_fuelData", "", "_sliderCtrl"];
+                    private _litres = ceil ((sliderPosition _sliderCtrl) - (_fuelData # 2));
+                    if (_litres <= 0) then {continue};
+                    _totalCost = _totalCost + _litres;
+                    _purchaseList pushBack ["fuel", _litres, _litres, ""];
+                    _prettyPurchaseList pushBack format [localize "STR_antistasi_vehService_costRefuel", _litres];
+                } forEach (_display getVariable ["rearmData", []]);
             };
 
             default {
@@ -541,14 +588,21 @@ switch (_mode) do
             };
         };
 
-        _applyButton ctrlSetText format [localize format ["STR_antistasi_vehService_apply%1", ["points", "refuel"] select (_mode isEqualTo "refuel")], (ceil _totalCost) max 0];
+        _applyButton ctrlSetText format [localize (switch (true) do {
+            case (_mode isEqualTo "refuel"): {"STR_antistasi_vehService_applyRefuel"};
+            case (_fromHQ): {"STR_antistasi_vehService_applyMunitions"};
+            default {"STR_antistasi_vehService_applyPoints"};
+        }), (ceil _totalCost) max 0];
         private _response = switch (true) do {
             case (_purchaseList isEqualTo []);
             case (_purchaseList isEqualType createHashMap && {flatten (values _purchaseList) isEqualTo []}): {
                 localize format ["STR_antistasi_vehService_nothing%1", _stringSuffix];
             };
-            case (isNull _selSupplyVehicle): {
+            case (isNull _selSupplyVehicle && !_fromHQ): {
                 localize format ["STR_antistasi_vehService_noNear%1", _stringSuffix];
+            };
+            case (_fromHQ && {_remCargo < _totalCost}): {
+                format [localize format ["STR_antistasi_vehService_noReserve%1", _stringSuffix], floor _remCargo];
             };
             case (_remCargo < _totalCost): {
                 private _ammoTruckName = [typeOf _selSupplyVehicle, "CfgVehicles"] call _fnc_getName;
@@ -583,9 +637,10 @@ switch (_mode) do
         private _supplyVic = _display getVariable ["A3A_supplyVehicle", objNull];
         // Remote: the AI may have died or driven away from the supplies while the dialog was open. calculateCosts above searched around the vehicle again.
         if (_isRemote && {!alive _veh}) exitWith {[localize "STR_antistasi_vehService_hintTitle", localize "STR_antistasi_vehService_remoteLost"] spawn A3A_fnc_customHint};
-        if (_isRemote && {isNull _supplyVic}) exitWith {[localize "STR_antistasi_vehService_hintTitle", localize format ["STR_antistasi_vehService_noNear%1", _stringSuffix]] spawn A3A_fnc_customHint};
+        private _fromHQ = _display getVariable ["A3A_supplyFromHQ", false];
+        if (_isRemote && {isNull _supplyVic} && {!_fromHQ}) exitWith {[localize "STR_antistasi_vehService_hintTitle", localize format ["STR_antistasi_vehService_noNear%1", _stringSuffix]] spawn A3A_fnc_customHint};
         if (!_isRemote && {player distance _veh > 25}) exitWith {[localize "STR_antistasi_vehService_hintTitle", localize format ["STR_antistasi_vehService_tooFar%1", _stringSuffix]] spawn A3A_fnc_customHint};
-        [_veh, _mode, _supplyVic, _purchaseList, _totalCost max 0] spawn A3A_GUI_fnc_serviceVehicle;
+        [_veh, _mode, _supplyVic, _purchaseList, _totalCost max 0, _fromHQ] spawn A3A_GUI_fnc_serviceVehicle;
     };
 
     case ("reset"):
@@ -597,6 +652,7 @@ switch (_mode) do
     {
         private _tab = _display getVariable "currentMode";
         switch (_tab) do {
+            case ("refuel");
             case ("rearm"): {
                 private _controls = _display getVariable ["rearmData", []];
                 if (_controls isEqualTo []) exitWith {};

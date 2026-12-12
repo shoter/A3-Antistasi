@@ -11244,6 +11244,14 @@
         <Turkish>&lt;br/&gt; - Yeniden silahlandı</Turkish>
         <Chinesesimp>&lt;br/&gt; - 重新装填</Chinesesimp>
       </Key>
+      <Key ID="STR_A3A_base_vehicleBoxRestore_fromReserves">
+        <Original>&lt;br/&gt; - refuelled and rearmed from the faction reserves, as far as they reach</Original>
+        <Polish>&lt;br/&gt; - zatankowane i uzbrojone z rezerw frakcji, na ile wystarczą</Polish>
+      </Key>
+      <Key ID="STR_A3A_base_vehicleBoxRestore_reserves">
+        <Original>Vehicles at the HQ took %1 L of fuel and %2 munitions from the faction reserves.</Original>
+        <Polish>Pojazdy w HQ pobrały %1 L paliwa i %2 amunicji z rezerw frakcji.</Polish>
+      </Key>
       <Key ID="STR_A3A_base_vehicleBoxRestore_refueled">
         <Original>&lt;br/&gt; - refueled</Original>
         <Italian>&lt;br/&gt; - rifornito</Italian>

@@ -10,7 +10,7 @@ Unfortunately we are currently in crunch time and I dont have time for unresolve
 The framework for time-based stuff is here, the shopping list is split into swaps / purchases / refunds, just not implemented
 */
 
-params ["_veh", ["_mode", ""], ["_supplyVeh", objNull], ["_purchaseList", []], ["_totalCost", 0]];
+params ["_veh", ["_mode", ""], ["_supplyVeh", objNull], ["_purchaseList", []], ["_totalCost", 0], ["_fromHQ", false]];
 // acts as instant fix button without params
 if (_purchaseList isEqualTo []) exitWith {
     if (_mode in ["", "repair"]) then {_veh setDamage 0};
@@ -20,9 +20,29 @@ if (_purchaseList isEqualTo []) exitWith {
 
 if !(canSuspend) exitWith {Error("serviceVehicle called in unscheduled")};
 
-if (isNull _supplyVeh) then {
-    _supplyData = [_mode, getPosATL player, 25] call A3A_fnc_lookForSupplyVehicle;
+// Paid from the faction reserves at the HQ: munitions for rearm and pylons, litres of fuel for refuel.
+// The reserve is checked here and again by the server, which never lets it go below zero
+private _paid = true;
+if (_fromHQ) then {
+    private _isFuel = _mode isEqualTo "refuel";
+    private _cost = ceil _totalCost;
+    if ((server getVariable [["ammoFIA", "fuelFIA"] select _isFuel, 0]) < _cost) exitWith {
+        _paid = false;
+        [localize "STR_antistasi_vehService_hintTitle", format [localize (["STR_antistasi_vehService_noReserveRearm", "STR_antistasi_vehService_noReserveRefuel"] select _isFuel), floor (server getVariable [["ammoFIA", "fuelFIA"] select _isFuel, 0])]] spawn A3A_fnc_customHint;
+    };
+    if (_cost > 0) then { ([[0, -_cost], [-_cost, 0]] select _isFuel) remoteExecCall ["A3A_fnc_suppliesFIA", 2] };
 };
+if (!_paid) exitWith {};
+
+// Refuel from a fuel drum, fuel tank or fuel truck: its fuel cargo pays, litre for litre
+if (!_fromHQ && {_mode isEqualTo "refuel"}) then {
+    if (([_supplyVeh] call A3A_fnc_fuelSourceLitres) < _totalCost) exitWith {
+        _paid = false;
+        [localize "STR_antistasi_vehService_hintTitle", localize "STR_antistasi_vehService_noNearRefuel"] spawn A3A_fnc_customHint;
+    };
+    [_supplyVeh, _totalCost] call A3A_fnc_fuelSourceLitres;
+};
+if (!_paid) exitWith {};
 private _searchVar = _mode;
 if (_searchVar isEqualTo "pylon") then {_searchVar = "rearm"};
 private _cargoVar = format ["A3A_%1Cargo", _searchVar];
@@ -38,14 +58,17 @@ private _fnc_actionTimer = {
 };
 */
 
-private _currentStock = _supplyVeh getVariable [_cargoVar, 0];
-private _newStock = _currentStock - _totalCost;
-if (_newStock < 0) exitWith {
-    private _magName = getText (configFile >> "CfgMagazines" >> _name >> "displayName");
-    ["Service Vehicle", format ["The supply vehicle does not have the %1 points needed for this request, the vehicle has %2 points", _orderPrice, _totalCost]] spawn A3A_fnc_customHint;
+// Ammo box or ammo truck: its rearm points pay
+if (!_fromHQ && {_mode isNotEqualTo "refuel"}) then {
+    private _currentStock = _supplyVeh getVariable [_cargoVar, 0];
+    private _newStock = _currentStock - _totalCost;
+    if (_newStock < 0) exitWith {
+        _paid = false;
+        ["Service Vehicle", format ["The supply vehicle does not have the %1 points needed for this request, the vehicle has %2 points", ceil _totalCost, floor _currentStock]] spawn A3A_fnc_customHint;
+    };
+    _supplyVeh setVariable [_cargoVar, _newStock, true];
 };
-
-_supplyVeh setVariable [_cargoVar, _newStock, true];
+if (!_paid) exitWith {};
 
 switch (_mode) do {
     case "rearm":
@@ -170,7 +193,12 @@ switch (_mode) do {
     };
     case "refuel":
     {
-
+        private _cfg = configOf _veh;
+        private _capacity = getNumber (_cfg >> "ace_refuel_fuelCapacity");
+        if (_capacity <= 0) then { _capacity = getNumber (_cfg >> "fuelCapacity") };
+        if (_capacity <= 0) exitWith {};
+        // setFuel needs the vehicle to be local
+        [_veh, ((fuel _veh) + _totalCost / _capacity) min 1] remoteExecCall ["setFuel", _veh];
     };
 };
 

@@ -7192,6 +7192,34 @@
         <Czech>Servisovat Vozidlo</Czech>
         <Spanish>Vehículo de servicio</Spanish>
       </Key>
+      <Key ID="STR_antistasi_vehService_applyMunitions">
+        <Original>APPLY (%1 MUNITIONS)</Original>
+        <Polish>ZASTOSUJ (%1 AMUNICJI)</Polish>
+      </Key>
+      <Key ID="STR_antistasi_vehService_sourceHQRearm">
+        <Original>HQ reserve (%1 munitions)</Original>
+        <Polish>Rezerwa HQ (%1 amunicji)</Polish>
+      </Key>
+      <Key ID="STR_antistasi_vehService_sourceHQRefuel">
+        <Original>HQ reserve (%1 L fuel)</Original>
+        <Polish>Rezerwa HQ (%1 L paliwa)</Polish>
+      </Key>
+      <Key ID="STR_antistasi_vehService_noReserveRearm">
+        <Original>The HQ reserve only has %1 munitions left</Original>
+        <Polish>W rezerwie HQ zostało tylko %1 amunicji</Polish>
+      </Key>
+      <Key ID="STR_antistasi_vehService_noReserveRefuel">
+        <Original>The HQ reserve only has %1 liters of fuel left</Original>
+        <Polish>W rezerwie HQ zostało tylko %1 litrów paliwa</Polish>
+      </Key>
+      <Key ID="STR_antistasi_vehService_noTank">
+        <Original>This vehicle has no fuel tank</Original>
+        <Polish>Ten pojazd nie ma zbiornika paliwa</Polish>
+      </Key>
+      <Key ID="STR_antistasi_vehService_fuelRow">
+        <Original>Fuel (tank %1 L)</Original>
+        <Polish>Paliwo (bak %1 L)</Polish>
+      </Key>
       <Key ID="STR_antistasi_vehService_applyPoints">
         <Original>APPLY (%1 POINTS)</Original>
         <Czech>APLIKOVAT (%1 BOD)</Czech>
