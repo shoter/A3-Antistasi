@@ -34,3 +34,21 @@ ASSERT_EQ(server getVariable "ammoFIA", 0, "munitions not negative");
 // Restore
 server setVariable ["fuelFIA", _oldFuel max 0, true];
 server setVariable ["ammoFIA", _oldAmmo max 0, true];
+
+// Display text: whole number below 10 000, then k, then m from 10 000 000
+private _t0 = [0] call A3A_fnc_suppliesFormat;
+ASSERT_EQ(_t0, "0", "format 0");
+private _t1 = [9999] call A3A_fnc_suppliesFormat;
+ASSERT_EQ(_t1, "9999", "format 9999");
+private _t2 = [10000] call A3A_fnc_suppliesFormat;
+ASSERT_EQ(_t2, "10k", "format 10000");
+private _t3 = [12500] call A3A_fnc_suppliesFormat;
+ASSERT_EQ(_t3, "12.5k", "format 12500");
+private _t4 = [12999] call A3A_fnc_suppliesFormat;
+ASSERT_EQ(_t4, "12.9k", "format 12999");
+private _t5 = [9999999] call A3A_fnc_suppliesFormat;
+ASSERT_EQ(_t5, "9999.9k", "format 9999999");
+private _t6 = [10000000] call A3A_fnc_suppliesFormat;
+ASSERT_EQ(_t6, "10m", "format 10000000");
+private _t7 = [12340000] call A3A_fnc_suppliesFormat;
+ASSERT_EQ(_t7, "12.3m", "format 12340000");

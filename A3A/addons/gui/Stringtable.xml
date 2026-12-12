@@ -2346,17 +2346,13 @@
         <Original>Fuel: %1 L</Original>
         <Polish>Paliwo: %1 L</Polish>
       </Key>
-      <Key ID="STR_antistasi_dialogs_main_supplies_fuel_tooltip">
-        <Original>Fuel reserve of the faction, in litres.</Original>
-        <Polish>Zapas paliwa frakcji, w litrach.</Polish>
-      </Key>
       <Key ID="STR_antistasi_dialogs_main_supplies_ammo">
         <Original>Munitions: %1</Original>
         <Polish>Amunicja: %1</Polish>
       </Key>
-      <Key ID="STR_antistasi_dialogs_main_supplies_ammo_tooltip">
-        <Original>Munitions reserve of the faction.</Original>
-        <Polish>Zapas amunicji frakcji.</Polish>
+      <Key ID="STR_antistasi_dialogs_main_supplies_tooltip">
+        <Original>Fuel (in litres) and munitions reserves of the faction.</Original>
+        <Polish>Zapasy paliwa (w litrach) i amunicji frakcji.</Polish>
       </Key>
       <Key ID="STR_antistasi_dialogs_main_mission_area_button">
         <Original>Mission Area</Original>

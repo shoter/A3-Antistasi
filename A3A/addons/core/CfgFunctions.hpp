@@ -207,6 +207,7 @@ class CfgFunctions
             class resourcesFIA {};
             class returnMuzzle {};
             class suppliesFIA {};
+            class suppliesFormat {};
             class revealToPlayer {};
             class scheduler {};
             class sellVehicle {};

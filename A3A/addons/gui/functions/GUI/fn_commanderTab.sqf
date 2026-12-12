@@ -60,8 +60,7 @@ private _siteUpgradesButton = _display displayCtrl A3A_IDC_SITEUPGRADESCMDBUTTON
 private _factoryBuildButton = _display displayCtrl A3A_IDC_FACTORYBUILDCMDBUTTON;
 private _squadComposerButton = _display displayCtrl A3A_IDC_SQUADCOMPOSERBUTTON;
 private _missionAreaControlsGroup = _display displayCtrl A3A_IDC_MISSIONAREACONTROLSGROUP;
-private _suppliesGroup = _display displayCtrl A3A_IDC_COMMANDERSUPPLIESGROUP;
-private _baseButtons = [_airSupportButton,_garbageCleanButton,_arsenalLimitsButton,_customizeLoadoutsButton,_recruitSquadButton,_requestMissionButton,_garrisonButton,_persistentSaveButton,_HCSquadsButton,_commanderButtonsGroup,_suppliesGroup];
+private _baseButtons = [_airSupportButton,_garbageCleanButton,_arsenalLimitsButton,_customizeLoadoutsButton,_recruitSquadButton,_requestMissionButton,_garrisonButton,_persistentSaveButton,_HCSquadsButton,_commanderButtonsGroup];
 
 switch (_mode) do
 {
@@ -87,16 +86,6 @@ switch (_mode) do
         // Showing CommanderButtonsGroup shows all its children too, so the garbage clean options
         // (which share the Garbage Clean / Persistent Save row) must be hidden after it, not before
         _garbageCleanControlsGroup ctrlShow false;
-
-        // Faction fuel and munitions (A3A_fnc_suppliesFIA), read when the tab updates
-        (_display displayCtrl A3A_IDC_COMMANDERFUELTEXT) ctrlSetStructuredText parseText format [
-            "<img image='%1'/> %2", A3A_Icon_Refuel,
-            format [localize "STR_antistasi_dialogs_main_supplies_fuel", (server getVariable ["fuelFIA", 0]) toFixed 0]
-        ];
-        (_display displayCtrl A3A_IDC_COMMANDERAMMOTEXT) ctrlSetStructuredText parseText format [
-            "<img image='%1'/> %2", A3A_Icon_Rearm,
-            format [localize "STR_antistasi_dialogs_main_supplies_ammo", (server getVariable ["ammoFIA", 0]) toFixed 0]
-        ];
 
         // Sub-commanders only get their high command squads, squad recruiting and the squad composer, the rest of the tab is the commander's
         private _isBoss = player isEqualTo theBoss;

@@ -44,21 +44,21 @@ class HR_GRG_VehicleSelect
             x = SCREEN_LEFT;
             y = SCREEN_TOP + 4 * GRID_NOUISCALE_H;
             w = 39 * GRID_NOUISCALE_W;
-            h = safeZoneH - (15 * GRID_NOUISCALE_H); // Screen height - title, supplies row and buttons height
+            h = safeZoneH - (17 * GRID_NOUISCALE_H); // Screen height - title, supplies rows and buttons height
             size = TEXT_SIZE_MEDIUM;
             rowHeight = 3 * GRID_NOUISCALE_H;
             onMouseButtonClick = "_this call HR_GRG_fnc_selectionChange;";
         };
 
-        // Faction fuel and munitions, a row between the vehicle lists and the bottom left buttons.
+        // Faction fuel and munitions, one line each, between the vehicle lists and the bottom left buttons.
         // Written by HR_GRG_fnc_updateSupplies
         class HR_GRG_SuppliesText: HR_GRG_RscStructuredText
         {
             idc = HR_GRG_IDC_SuppliesText;
             x = SCREEN_LEFT;
-            y = SCREEN_BOTTOM - 11 * GRID_NOUISCALE_H;
+            y = SCREEN_BOTTOM - 13 * GRID_NOUISCALE_H;
             w = 39 * GRID_NOUISCALE_W;
-            h = 4 * GRID_NOUISCALE_H;
+            h = 6 * GRID_NOUISCALE_H;
             size = TEXT_SIZE_MEDIUM;
             tooltip = $STR_HR_GRG_Supplies_tooltip;
         };
